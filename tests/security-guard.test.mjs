@@ -75,3 +75,16 @@ test('no dead CONFIG.API_BASE_URL references exist in frontend files', () => {
     }
     assert.deepEqual(offenders, [], `Found dead API_BASE_URL references in: ${offenders.join(', ')}`);
 });
+
+test('deploy workflow uses Supabase CLI v3 --remote and --yes for Edge Function deploys', () => {
+    const deployYml = fs.readFileSync(path.resolve('.github/workflows/deploy.yml'), 'utf8');
+    const deployLines = deployYml
+        .split(/\r?\n/)
+        .filter((line) => line.includes('supabase functions deploy'));
+    assert.ok(deployLines.length >= 2, 'Expected Edge Function deploy commands in deploy.yml');
+    for (const line of deployLines) {
+        assert.ok(!line.includes('--project-ref'), `Deprecated --project-ref found: ${line.trim()}`);
+        assert.ok(line.includes('--remote='), `Missing --remote= flag in: ${line.trim()}`);
+        assert.ok(line.includes('--yes'), `Missing --yes flag for non-interactive Supabase CLI v3: ${line.trim()}`);
+    }
+});
