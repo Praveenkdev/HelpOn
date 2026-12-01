@@ -16,35 +16,35 @@
 
 ---
 
-## 2. Manual Supabase Dashboard Steps (Required Before Merging to `main`)
+## 2. Live Supabase & CI Pre-Launch Status (`yatmmbytwhpngzofiukt`)
 
-1. **Apply Migrations `000700`–`000900` in Order** (Supabase Dashboard -> SQL Editor, or `supabase db push` locally linked):
-   - [ ] `supabase/migrations/20260601000700_fix_rls_sos_acceptance.sql`
-   - [ ] `supabase/migrations/20260601000800_milestone_2_foundation.sql`
-   - [ ] `supabase/migrations/20260601000900_security_lockdown.sql`
+1. **Apply Migrations `000700`–`000900` in Order** (Applied & verified via `supabase_mcp:list_migrations`):
+   - [x] `supabase/migrations/20260601000700_fix_rls_sos_acceptance.sql`
+   - [x] `supabase/migrations/20260601000800_milestone_2_foundation.sql`
+   - [x] `supabase/migrations/20260601000900_security_lockdown.sql`
 2. **Verify Admin Role**:
-   - [ ] In **Table Editor -> `profiles`**, set `is_admin = true` on your operator account row (blocked from client-side updates by `restrict_profile_updates()`).
+   - [x] Verified `public.profiles` row for `praveen2004india@gmail.com` has `is_admin = true` (and `is_admin` column default is `false`, protected from client-side updates by `restrict_profile_updates()`).
 3. **Confirm Realtime Replication**:
-   - [ ] In **Database -> Replication**, confirm `supabase_realtime` publication is enabled for `public.emergencies`, `public.profiles`, and `public.messages`.
+   - [x] Verified `supabase_realtime` publication includes `public.emergencies`, `public.profiles`, and `public.messages`.
 4. **Confirm Auth Redirect Allowlist**:
-   - [ ] In **Authentication -> URL Configuration**, confirm Site URL and Redirect URLs include `https://helpon.netlify.app/` (and `http://localhost:8000/` for local testing).
-5. **Confirm Edge Function Secrets**:
-   - [ ] Verify `OPENAI_API_KEY` is set in Supabase Edge Function secrets if AI vision triage is desired (note: priority keyword fallback still works automatically if unset).
-6. **Confirm GitHub Actions Secrets** (Repo Settings -> Secrets and variables -> Actions):
-   - [ ] `SUPABASE_ACCESS_TOKEN`
-   - [ ] `SUPABASE_PROJECT_REF`
-   - [ ] `SUPABASE_URL`
-   - [ ] `SUPABASE_ANON_KEY`
-   - [ ] `NETLIFY_AUTH_TOKEN`
-   - [ ] `NETLIFY_SITE_ID`
+   - [x] Operator confirmed `https://helpon.netlify.app/` is added in **Authentication -> URL Configuration -> Redirect URLs**.
+5. **Confirm Edge Function Secrets** *(optional)*:
+   - [ ] Verify `OPENAI_API_KEY` is set in Supabase Edge Function secrets if AI vision triage is desired (priority keyword fallback works automatically if unset).
+6. **Confirm GitHub Actions Secrets** (Operator confirmed set in `SoulkingPK/HelpOn`):
+   - [x] `SUPABASE_ACCESS_TOKEN`
+   - [x] `SUPABASE_PROJECT_REF`
+   - [x] `SUPABASE_URL`
+   - [x] `SUPABASE_ANON_KEY`
+   - [x] `NETLIFY_AUTH_TOKEN`
+   - [x] `NETLIFY_SITE_ID`
 
 ---
 
-## 3. Manual Security Check (Legacy Credentials & Local Hygiene)
+## 3. Security Hygiene & Credential Cleanup
 
-- [ ] **Rotate Legacy Credentials**: Confirm old MongoDB Atlas and Vercel credentials exposed in legacy git commit `ffc094f3` have been rotated/revoked (and consider rewriting git history with `git filter-repo` if the repository is public).
-- [ ] **Local Env Cleanup**: Verify `.env` and `.env.local` remain untracked (`.gitignore`), contain no active production secrets, and delete them from your local machine once verified.
-- [ ] **Verify Private `kyc_documents` Bucket**: In Supabase Storage, confirm `kyc_documents` shows `Public: false` after migration `000900`.
+- [x] **Rotate Legacy Credentials**: Operator confirmed legacy MongoDB Atlas and Vercel credentials exposed in commit `ffc094f3` have been rotated.
+- [x] **Local Env Cleanup**: Deleted stale local `.env` and `.env.local` files.
+- [x] **Verify Private `kyc_documents` Bucket**: Verified `storage.buckets` shows `kyc_documents` with `public = false` (and `accept_emergency_v1` executable by `authenticated` only; `redeem_reward_secure` revoked from `authenticated` and `anon`).
 
 ---
 
@@ -63,3 +63,17 @@
 - **Frontend / CSP Regression**: Re-publish the previous green Netlify deploy in **Netlify Dashboard -> Deploys -> Publish deploy** (< 1 minute) or `git revert <commit>` and push to `main`.
 - **Edge Function Regression**: Re-deploy previous revision via `supabase functions deploy <fn> --project-ref <ref>`.
 - **Database**: Never blindly drop tables; `20260601000900_security_lockdown.sql` is additive/policy-replacement only.
+
+---
+
+## 6. v1.0 Launch Status & Live 2-Account Smoke Test Checklist
+
+- **Database Migrations (`yatmmbytwhpngzofiukt`)**: All migrations `20260601000100`–`20260601000900` applied and verified.
+- **Deployment Pipeline**: `fix/v1-launch-hardening` merged fast-forward into `main` and pushed to trigger `.github/workflows/deploy.yml` (`Deploy HelpOn` -> Supabase Edge Functions + Netlify Production at `https://helpon.netlify.app/`).
+
+### Live 2-Account Smoke Test (Run Once `Deploy HelpOn` Turns Green)
+1. **Account A — Sign In & Send SOS**: Open `https://helpon.netlify.app/` in Browser Profile A, sign in, open `/home.html`, and submit a One-Tap SOS (or detailed SOS). Confirm zero console errors and the emergency appears with `pending` status.
+2. **Verify AI Triage Enrichment**: Confirm `triage-emergency` Edge Function updates the emergency row with `severity` and `ai_analysis` (or keyword-fallback triage if `OPENAI_API_KEY` is unset).
+3. **Account B — Accept on `/map.html` via `accept_emergency_v1`**: Open `https://helpon.netlify.app/map.html` in Browser Profile B (second account), locate Account A's SOS marker/card within range, click Accept, and verify `accept_emergency_v1` transitions status to `active` (`helper_id` = Account B) while a second/self-accept click is rejected cleanly.
+4. **Realtime P2P Chat**: On both profiles, open `/chat.html` for the active emergency, exchange messages in both directions, and confirm messages appear in real time without page reload (`supabase_realtime` -> `messages`).
+5. **Resolve Emergency**: From Account B (or Account A), resolve the emergency, confirm status updates to `resolved` in real time, and confirm `emergencies` / `profiles` reflect completion cleanly.
