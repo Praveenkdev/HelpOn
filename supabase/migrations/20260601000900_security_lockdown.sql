@@ -5,11 +5,13 @@
 -- schema constraint, and private storage gaps without breaking the Core
 -- Emergency Loop.
 
-BEGIN;
+-- ============================================================
+-- 1. Harden restrict_profile_updates(), defaults, & triggers
+-- ============================================================
+-- Ensure new profiles never default to admin.
+ALTER TABLE public.profiles
+    ALTER COLUMN is_admin SET DEFAULT false;
 
--- ============================================================
--- 1. Harden restrict_profile_updates() & award_points_on_resolve()
--- ============================================================
 -- IMPORTANT: Run restrict_profile_updates() as SECURITY INVOKER so
 -- `current_user` reflects the caller (`authenticated` vs `service_role`
 -- vs `postgres` when invoked from SECURITY DEFINER triggers/RPCs such as
@@ -33,6 +35,10 @@ BEGIN
             RAISE EXCEPTION 'Direct modification of admin privileges is not allowed.';
         END IF;
 
+        IF (NEW.role IS DISTINCT FROM OLD.role) THEN
+            RAISE EXCEPTION 'Direct modification of role is not allowed.';
+        END IF;
+
         IF (NEW.is_blacklisted IS DISTINCT FROM OLD.is_blacklisted) THEN
             RAISE EXCEPTION 'Direct modification of blacklist status is not allowed.';
         END IF;
@@ -45,7 +51,11 @@ BEGIN
             RAISE EXCEPTION 'Direct modification of reports_count is not allowed.';
         END IF;
 
-        IF (NEW.kyc_status IS DISTINCT FROM OLD.kyc_status OR NEW.verified IS DISTINCT FROM OLD.verified) THEN
+        IF (
+            NEW.kyc_status IS DISTINCT FROM OLD.kyc_status
+            OR NEW.verified IS DISTINCT FROM OLD.verified
+            OR NEW.is_kyc_verified IS DISTINCT FROM OLD.is_kyc_verified
+        ) THEN
             RAISE EXCEPTION 'Direct modification of KYC or verification status is restricted.';
         END IF;
 
@@ -64,8 +74,8 @@ CREATE TRIGGER tr_restrict_profile_fields
     FOR EACH ROW
     EXECUTE FUNCTION public.restrict_profile_updates();
 
--- Harden award_points_on_resolve() with fixed search_path so it safely
--- runs as postgres (SECURITY DEFINER) when an emergency transitions to 'resolved'.
+-- Harden award_points_on_resolve() with fixed search_path and ensure its
+-- trigger is bound on public.emergencies.
 CREATE OR REPLACE FUNCTION public.award_points_on_resolve()
 RETURNS TRIGGER
 LANGUAGE plpgsql
@@ -80,6 +90,47 @@ BEGIN
         WHERE id = NEW.helper_id;
     END IF;
     RETURN NEW;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS tr_award_points_on_resolve ON public.emergencies;
+CREATE TRIGGER tr_award_points_on_resolve
+    AFTER UPDATE ON public.emergencies
+    FOR EACH ROW
+    EXECUTE FUNCTION public.award_points_on_resolve();
+
+-- Ensure handle_new_user() creates unprivileged profiles automatically on signup
+CREATE OR REPLACE FUNCTION public.handle_new_user()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, pg_catalog
+AS $$
+BEGIN
+    INSERT INTO public.profiles (id, email, full_name, points, helps_given, is_admin)
+    VALUES (
+        NEW.id,
+        NEW.email,
+        COALESCE(NEW.raw_user_meta_data->>'full_name', NEW.raw_user_meta_data->>'name', NEW.email),
+        0,
+        0,
+        false
+    )
+    ON CONFLICT (id) DO NOTHING;
+    RETURN NEW;
+END;
+$$;
+
+DO $$
+BEGIN
+    DROP TRIGGER IF EXISTS on_auth_user_created ON auth.users;
+    CREATE TRIGGER on_auth_user_created
+        AFTER INSERT ON auth.users
+        FOR EACH ROW
+        EXECUTE FUNCTION public.handle_new_user();
+EXCEPTION
+    WHEN insufficient_privilege THEN
+        RAISE NOTICE 'Skipping auth.users trigger creation due to privileges.';
 END;
 $$;
 
@@ -151,6 +202,22 @@ CREATE POLICY "Users can update own profile" ON public.profiles
     FOR UPDATE TO authenticated
     USING (auth.uid() = id)
     WITH CHECK (auth.uid() = id);
+
+DROP POLICY IF EXISTS "Users can insert own unprivileged profile" ON public.profiles;
+CREATE POLICY "Users can insert own unprivileged profile" ON public.profiles
+    FOR INSERT TO authenticated
+    WITH CHECK (
+        auth.uid() = id
+        AND COALESCE(is_admin, false) = false
+        AND COALESCE(is_blacklisted, false) = false
+        AND COALESCE(points, 0) = 0
+        AND COALESCE(helps_given, 0) = 0
+        AND COALESCE(reports_count, 0) = 0
+        AND COALESCE(verified, false) = false
+        AND COALESCE(is_kyc_verified, false) = false
+        AND COALESCE(kyc_status, 'unverified') = 'unverified'
+        AND COALESCE(role, 'user') = 'user'
+    );
 
 REVOKE ALL ON public.profiles FROM anon;
 
@@ -388,4 +455,42 @@ CREATE POLICY "Users can delete own KYC documents" ON storage.objects
         AND (storage.foldername(name))[1] = (SELECT auth.uid()::text)
     );
 
-COMMIT;
+-- ============================================================
+-- 8. Ensure AI Triage Columns, Attachments Bucket & Realtime
+-- ============================================================
+ALTER TABLE public.emergencies ADD COLUMN IF NOT EXISTS image_url TEXT;
+ALTER TABLE public.emergencies ADD COLUMN IF NOT EXISTS severity VARCHAR(20) DEFAULT 'medium';
+ALTER TABLE public.emergencies ADD COLUMN IF NOT EXISTS ai_analysis JSONB;
+
+INSERT INTO storage.buckets (id, name, public)
+VALUES ('emergency_attachments', 'emergency_attachments', true)
+ON CONFLICT (id) DO NOTHING;
+
+DROP POLICY IF EXISTS "Allow authenticated users to upload emergency images" ON storage.objects;
+CREATE POLICY "Allow authenticated users to upload emergency images" ON storage.objects
+    FOR INSERT TO authenticated
+    WITH CHECK (
+        bucket_id = 'emergency_attachments'
+        AND (storage.foldername(name))[1] = (SELECT auth.uid()::text)
+    );
+
+DROP POLICY IF EXISTS "Allow public read access to emergency images" ON storage.objects;
+CREATE POLICY "Allow public read access to emergency images" ON storage.objects
+    FOR SELECT TO public
+    USING (bucket_id = 'emergency_attachments');
+
+DO $$
+DECLARE
+    v_table TEXT;
+BEGIN
+    IF EXISTS (SELECT 1 FROM pg_publication WHERE pubname = 'supabase_realtime') THEN
+        FOREACH v_table IN ARRAY ARRAY['emergencies', 'profiles', 'messages'] LOOP
+            BEGIN
+                EXECUTE pg_catalog.format('ALTER PUBLICATION supabase_realtime ADD TABLE public.%I', v_table);
+            EXCEPTION
+                WHEN duplicate_object THEN NULL;
+            END;
+        END LOOP;
+    END IF;
+END;
+$$;
