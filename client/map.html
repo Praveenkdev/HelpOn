@@ -4,6 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="assets/images/logo.png" type="image/png">
+    <meta name="theme-color" content="#2563eb">
     <title>HelpOn - Live Emergency Map</title>
     <!-- Bootstrap 5 CSS + Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -36,67 +39,67 @@
 
 <body class="bg-light overflow-hidden">
     <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top shadow-sm">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top shadow-sm" aria-label="Map controls">
         <div class="container-fluid">
-            <button class="btn btn-primary me-2" id="backBtn"><i class="bi bi-arrow-left"></i></button>
-            <span class="navbar-brand fw-bold">Live Emergency Map</span>
+            <button type="button" class="btn btn-primary me-2" id="backBtn" aria-label="Back to Home"><i class="bi bi-arrow-left" aria-hidden="true"></i></button>
+            <h1 class="navbar-brand fw-bold mb-0 fs-5">Live Emergency Map</h1>
             <div class="ms-auto d-flex gap-2">
-                <button class="btn btn-primary" id="filterToggleBtn"><i class="bi bi-funnel"></i></button>
-                <button class="btn btn-primary" id="settingsBtn"><i class="bi bi-gear"></i></button>
+                <button type="button" class="btn btn-primary" id="filterToggleBtn" aria-label="Open map filters"><i class="bi bi-funnel" aria-hidden="true"></i></button>
+                <button type="button" class="btn btn-primary" id="settingsBtn" aria-label="Open profile settings"><i class="bi bi-gear" aria-hidden="true"></i></button>
             </div>
         </div>
     </nav>
 
-    <div class="position-relative">
-        <div id="leafletMap"></div>
+    <main class="position-relative">
+        <div id="leafletMap" role="region" aria-label="Interactive emergency map"></div>
 
         <!-- Floating Search Bar -->
         <div class="position-absolute top-0 start-50 translate-middle-x mt-3 px-3" style="width: 100%; max-width: 480px; z-index: 999;">
             <div class="input-group shadow-lg rounded-pill overflow-hidden bg-white border border-light">
-                <span class="input-group-text bg-white border-0"><i class="bi bi-search text-muted"></i></span>
-                <input type="text" class="form-control border-0 py-2" id="locationSearchInput" placeholder="Search location (e.g. Bangalore, Mumbai)...">
-                <button class="btn btn-primary border-0 px-3 fw-bold" id="locationSearchBtn">Go</button>
+                <span class="input-group-text bg-white border-0"><i class="bi bi-search text-muted" aria-hidden="true"></i></span>
+                <input type="text" class="form-control border-0 py-2" id="locationSearchInput" aria-label="Search location" placeholder="Search location (e.g. Bangalore, Mumbai)...">
+                <button type="button" class="btn btn-primary border-0 px-3 fw-bold" id="locationSearchBtn">Go</button>
             </div>
         </div>
 
         <!-- Floating Controls -->
         <div class="map-controls">
-            <button class="control-btn" id="locateMeBtn"><i class="bi bi-crosshair text-primary"></i></button>
-            <button class="control-btn" id="zoomInBtn"><i class="bi bi-plus fs-4"></i></button>
-            <button class="control-btn" id="zoomOutBtn"><i class="bi bi-dash fs-4"></i></button>
+            <button type="button" class="control-btn" id="locateMeBtn" aria-label="Center map on my location"><i class="bi bi-crosshair text-primary" aria-hidden="true"></i></button>
+            <button type="button" class="control-btn" id="zoomInBtn" aria-label="Zoom in"><i class="bi bi-plus fs-4" aria-hidden="true"></i></button>
+            <button type="button" class="control-btn" id="zoomOutBtn" aria-label="Zoom out"><i class="bi bi-dash fs-4" aria-hidden="true"></i></button>
         </div>
 
         <!-- Sidebar List (Desktop Only / Hidden on Mobile) -->
-        <div class="d-none d-md-block position-absolute top-0 start-0 p-3" style="width: 320px; z-index: 999; height: 100%; overflow-y: auto; background: rgba(255,255,255,0.85); backdrop-filter: blur(8px);">
-            <h6 class="fw-bold mb-3">Nearby Emergencies</h6>
-            <div id="emergencyList">
+        <aside class="d-none d-md-block position-absolute top-0 start-0 p-3" aria-label="Nearby emergencies list" style="width: 320px; z-index: 999; height: 100%; overflow-y: auto; background: rgba(255,255,255,0.85); backdrop-filter: blur(8px);">
+            <h2 class="h6 fw-bold mb-3">Nearby Emergencies</h2>
+            <div id="emergencyList" aria-live="polite">
                 <p class="text-muted small">Searching for help requests...</p>
             </div>
-        </div>
-    </div>
+        </aside>
+    </main>
 
     <!-- Bottom Navigation -->
-    <nav class="navbar fixed-bottom bg-white shadow-sm border-top py-1" style="z-index: 1050;">
+    <nav class="navbar fixed-bottom bg-white shadow-sm border-top py-1" style="z-index: 1050;" aria-label="Primary navigation">
         <div class="container">
             <div class="d-flex justify-content-around w-100">
                 <a href="home.html" class="text-center text-muted d-flex flex-column align-items-center py-2 text-decoration-none">
-                    <i class="bi bi-house-door fs-5"></i>
+                    <i class="bi bi-house-door fs-5" aria-hidden="true"></i>
                     <span class="small">Home</span>
                 </a>
-                <a href="map.html" class="text-center text-primary d-flex flex-column align-items-center py-2 text-decoration-none">
-                    <i class="bi bi-map-fill fs-5"></i>
+                <a href="map.html" class="text-center text-primary d-flex flex-column align-items-center py-2 text-decoration-none" aria-current="page">
+                    <i class="bi bi-map-fill fs-5" aria-hidden="true"></i>
                     <span class="small">Map</span>
                 </a>
                 <a href="rewards.html" class="text-center text-muted d-flex flex-column align-items-center py-2 text-decoration-none">
-                    <i class="bi bi-gift fs-5"></i>
+                    <i class="bi bi-gift fs-5" aria-hidden="true"></i>
                     <span class="small">Rewards</span>
                 </a>
                 <a href="inbox.html" class="text-center text-muted d-flex flex-column align-items-center py-2 text-decoration-none">
-                    <i class="bi bi-inbox fs-5"></i>
+                    <i class="bi bi-inbox fs-5" aria-hidden="true"></i>
                     <span class="small">Inbox</span>
                 </a>
                 <a href="profile.html" class="text-center text-muted d-flex flex-column align-items-center py-2 text-decoration-none">
-                    <i class="bi bi-person fs-5"></i>
+                    <i class="bi bi-person fs-5" aria-hidden="true"></i>
                     <span class="small">Profile</span>
                 </a>
             </div>
@@ -104,36 +107,36 @@
     </nav>
 
     <!-- Filter Modal (Offcanvas) -->
-    <div class="offcanvas offcanvas-end filter-offcanvas" tabindex="-1" id="filterOffcanvas">
+    <div class="offcanvas offcanvas-end filter-offcanvas" tabindex="-1" id="filterOffcanvas" aria-labelledby="filterOffcanvasTitle">
         <div class="offcanvas-header">
-            <h5 class="offcanvas-title fw-bold">Map Filters</h5>
-            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+            <h2 class="offcanvas-title h5 fw-bold" id="filterOffcanvasTitle">Map Filters</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close map filters"></button>
         </div>
         <div class="offcanvas-body">
             <div class="mb-4">
-                <h6>Emergency Types</h6>
-                <div class="form-check"><input class="form-check-input" type="checkbox" id="healthToggle" checked><label class="form-check-label">Medical</label></div>
-                <div class="form-check"><input class="form-check-input" type="checkbox" id="dangerToggle" checked><label class="form-check-label">Safety</label></div>
-                <div class="form-check"><input class="form-check-input" type="checkbox" id="fireToggle" checked><label class="form-check-label">Fire</label></div>
+                <h3 class="h6">Emergency Types</h3>
+                <div class="form-check"><input class="form-check-input" type="checkbox" id="healthToggle" checked><label class="form-check-label" for="healthToggle">Medical</label></div>
+                <div class="form-check"><input class="form-check-input" type="checkbox" id="dangerToggle" checked><label class="form-check-label" for="dangerToggle">Safety</label></div>
+                <div class="form-check"><input class="form-check-input" type="checkbox" id="fireToggle" checked><label class="form-check-label" for="fireToggle">Fire</label></div>
             </div>
             <div class="mb-4">
-                <h6>Nearby Services</h6>
-                <div class="form-check"><input class="form-check-input" type="checkbox" id="hospitalToggle" checked><label class="form-check-label">Hospitals</label></div>
-                <div class="form-check"><input class="form-check-input" type="checkbox" id="policeToggle" checked><label class="form-check-label">Police Stations</label></div>
-                <div class="form-check"><input class="form-check-input" type="checkbox" id="fireStationToggle" checked><label class="form-check-label">Fire Stations</label></div>
-                <div class="form-check"><input class="form-check-input" type="checkbox" id="pharmacyToggle" checked><label class="form-check-label">Pharmacies</label></div>
+                <h3 class="h6">Nearby Services</h3>
+                <div class="form-check"><input class="form-check-input" type="checkbox" id="hospitalToggle" checked><label class="form-check-label" for="hospitalToggle">Hospitals</label></div>
+                <div class="form-check"><input class="form-check-input" type="checkbox" id="policeToggle" checked><label class="form-check-label" for="policeToggle">Police Stations</label></div>
+                <div class="form-check"><input class="form-check-input" type="checkbox" id="fireStationToggle" checked><label class="form-check-label" for="fireStationToggle">Fire Stations</label></div>
+                <div class="form-check"><input class="form-check-input" type="checkbox" id="pharmacyToggle" checked><label class="form-check-label" for="pharmacyToggle">Pharmacies</label></div>
             </div>
             <div class="mb-4">
-                <h6>Other Layers</h6>
-                <div class="form-check"><input class="form-check-input" type="checkbox" id="helpersToggle" checked><label class="form-check-label">Nearby Helpers</label></div>
-                <div class="form-check"><input class="form-check-input" type="checkbox" id="satelliteView"><label class="form-check-label">Satellite Filter</label></div>
+                <h3 class="h6">Other Layers</h3>
+                <div class="form-check"><input class="form-check-input" type="checkbox" id="helpersToggle" checked><label class="form-check-label" for="helpersToggle">Nearby Helpers</label></div>
+                <div class="form-check"><input class="form-check-input" type="checkbox" id="satelliteView"><label class="form-check-label" for="satelliteView">Satellite Filter</label></div>
             </div>
-            <button class="btn btn-primary w-100 mt-3" id="applyFiltersBtn">Apply Filters</button>
+            <button type="button" class="btn btn-primary w-100 mt-3" id="applyFiltersBtn">Apply Filters</button>
         </div>
     </div>
 
     <!-- Toast Container -->
-    <div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3 mb-5" style="z-index: 2000;"></div>
+    <div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3 mb-5" style="z-index: 2000;" aria-live="polite" aria-atomic="true"></div>
 
     <audio id="sosAlertSound" src="assets/audio/sos-alert.wav" preload="auto"></audio>
 
@@ -145,9 +148,11 @@
         import { MapManager } from './js/map_manager.js?v=3.1';
         import { initTelemetry } from './js/error_telemetry.js?v=3.1';
         import { escapeHtml, isSafeHttpsUrl } from './js/utils.js';
+        import { registerServiceWorker } from './js/pwa.js';
 
-        // Initialize Telemetry
+        // Initialize Telemetry & PWA
         initTelemetry();
+        registerServiceWorker();
 
         document.addEventListener('DOMContentLoaded', () => {
             const emergencyListEl = document.getElementById('emergencyList');
@@ -203,6 +208,7 @@
 
             // UI Element binding
             document.getElementById('backBtn').onclick = () => window.location.href = 'home.html';
+            document.getElementById('settingsBtn').onclick = () => window.location.href = 'profile.html';
             document.getElementById('locateMeBtn').onclick = () => manager.locateMe();
             document.getElementById('zoomInBtn').onclick = () => manager.map.zoomIn();
             document.getElementById('zoomOutBtn').onclick = () => manager.map.zoomOut();

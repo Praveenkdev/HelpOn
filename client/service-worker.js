@@ -1,23 +1,27 @@
 // HelpOn Service Worker
 // Provides offline support for static assets with a network-first strategy for API calls
 
-const CACHE_NAME = 'helpon-v5';
+const CACHE_NAME = 'helpon-v6';
 const STATIC_ASSETS = [
     'index.html',
     'register.html',
     'home.html',
     'map.html',
+    'chat.html',
     'profile.html',
-    'rewards.html',
     'inbox.html',
     'history.html',
-    'leaderboard.html',
     'help.html',
     // admin.html intentionally excluded — admin UI must not be served from cache
     // config.js intentionally excluded — must always be fetched fresh (see fetch handler)
     'manifest.json',
     'css/style.css',
-    'js/utils.js'
+    'js/auth.js',
+    'js/pwa.js',
+    'js/sos.js',
+    'js/map_manager.js',
+    'js/utils.js',
+    'assets/audio/sos-alert.wav'
 ];
 
 // Install: cache all static assets
@@ -87,7 +91,14 @@ self.addEventListener('fetch', event => {
     }
 
     // External CDN resources: network first, fallback to cache
-    if (!url.hostname.includes('soulkingpk.github.io') && !url.hostname.includes('localhost') && !url.hostname.includes('127.0.0.1')) {
+    const isSameOriginApp =
+        url.origin === self.location.origin ||
+        url.hostname === 'helpon.netlify.app' ||
+        url.hostname.includes('soulkingpk.github.io') ||
+        url.hostname === 'localhost' ||
+        url.hostname === '127.0.0.1';
+
+    if (!isSameOriginApp) {
         event.respondWith(
             fetch(event.request)
                 .catch(() => caches.match(event.request))

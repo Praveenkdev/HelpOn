@@ -89,7 +89,7 @@ globalThis.window = {
     supabase: mockSupabaseClient
 };
 
-const { createEmergency, acceptEmergency } = await import('../client/js/sos.js');
+const { createEmergency, acceptEmergency, resolveEmergency, filterEmergencies } = await import('../client/js/sos.js');
 const utils = await import('../client/js/utils.js');
 
 test('createEmergency uses Supabase v2 upsert with onConflict and ignoreDuplicates instead of invalid .insert().onConflict()', async () => {
@@ -156,4 +156,29 @@ test('isSafeHttpsUrl accepts https URLs and rejects javascript/data/http URLs', 
     assert.equal(utils.isSafeHttpsUrl('http://insecure.example/a.jpg'), false);
     assert.equal(utils.isSafeHttpsUrl(''), false);
     assert.equal(utils.isSafeHttpsUrl(null), false);
+});
+
+test('resolveEmergency updates emergency status to resolved scoped to helper_id', async () => {
+    resetMockState();
+    const result = await resolveEmergency('em-1');
+    assert.equal(result.error, null);
+    assert.equal(mockState.emergencyUpdateCalls.length, 1);
+    assert.equal(mockState.emergencyUpdateCalls[0].status, 'resolved');
+    assert.ok(typeof mockState.emergencyUpdateCalls[0].resolved_at === 'string');
+});
+
+test('filterEmergencies filters by valid coordinates and 5 km radius', () => {
+    const userLat = 21.1458;
+    const userLon = 79.0882;
+    const filtered = filterEmergencies(
+        [
+            { id: 'nearby', latitude: '21.1500', longitude: '79.0900' },
+            { id: 'far', latitude: '19.0760', longitude: '72.8777' },
+            { id: 'invalid', latitude: 'abc', longitude: null }
+        ],
+        userLat,
+        userLon
+    );
+
+    assert.deepEqual(filtered.map(item => item.id), ['nearby']);
 });

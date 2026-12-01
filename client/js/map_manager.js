@@ -203,7 +203,7 @@ export class MapManager {
                 
                 const iconHtml = `<div style="position:relative; background-color:var(--secondary, #6c757d); width:16px; height:16px; border-radius:50%; border:2px solid white; box-shadow:0 0 4px rgba(0,0,0,0.4);">${verifiedBadge}</div>`;
                 const uIcon = L.divIcon({ className: '', html: iconHtml, iconSize: [16, 16], iconAnchor: [8, 8] });
-                const marker = L.marker([u.latitude, u.longitude], { icon: uIcon })
+                const marker = L.marker([u.latitude, u.longitude], { icon: uIcon, title: u.full_name || 'Nearby helper', alt: u.full_name || 'Nearby helper' })
                                 .bindPopup(`<b>${escapeHtml(u.full_name)}${isVerified ? ' <i class="bi bi-patch-check-fill text-primary"></i>' : ''}</b><br><small>Ready to Help</small>`);
                 this.activeUserMarkers.addLayer(marker);
             });
@@ -252,7 +252,7 @@ export class MapManager {
         if (this.userMarker) {
             this.userMarker.setLatLng([lat, lon]);
         } else {
-            this.userMarker = L.marker([lat, lon], { icon: userIcon, zIndexOffset: 1000 })
+            this.userMarker = L.marker([lat, lon], { icon: userIcon, zIndexOffset: 1000, title: 'Your current location', alt: 'Your current location' })
                               .addTo(this.map).bindPopup("<b>Your Location</b>");
         }
     }
@@ -333,7 +333,7 @@ export class MapManager {
                     </div>
                 </div>
             `;
-            const marker = L.marker([e.latitude, e.longitude], { icon: this.getEmergencyIcon(e.type) })
+            const marker = L.marker([e.latitude, e.longitude], { icon: this.getEmergencyIcon(e.type), title: `${e.type || 'Emergency'} SOS marker`, alt: `${e.type || 'Emergency'} SOS marker` })
                             .bindPopup(popupContent);
             this.emergencyMarkers.addLayer(marker);
         });
@@ -515,7 +515,7 @@ export class MapManager {
                     </div>
                 `;
 
-                const marker = L.marker([elementLat, elementLon], { icon: this.getServiceIcon(category) })
+                const marker = L.marker([elementLat, elementLon], { icon: this.getServiceIcon(category), title: name, alt: name })
                     .bindPopup(popupContent);
                 
                 if (this.serviceClusters[category]) {
