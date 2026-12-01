@@ -20,6 +20,7 @@ const STATIC_ASSETS = [
     'js/pwa.js',
     'js/sos.js',
     'js/map_manager.js',
+    'js/ui.js',
     'js/utils.js',
     'assets/audio/sos-alert.wav'
 ];

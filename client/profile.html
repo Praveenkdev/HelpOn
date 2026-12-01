@@ -245,7 +245,7 @@
                         <small class="text-muted" id="phoneVerifiedStatus">Not provided</small>
                     </div>
                 </div>
-                <div class="d-flex align-items-center">
+                <div class="d-flex align-items-center" data-feature="kycVerification">
                     <div class="flex-shrink-0 text-warning">
                         <i class="bi bi-exclamation-circle-fill fs-4"></i>
                     </div>
@@ -283,7 +283,8 @@
                     </a>
                     <a href="ngo.html"
                         class="list-group-item list-group-item-action d-flex justify-content-between align-items-center"
-                        id="ngoConsoleLink">
+                        id="ngoConsoleLink"
+                        data-feature="ngoConsole">
                         <span><i class="bi bi-people me-2"></i> NGO & Volunteer Console</span>
                         <i class="bi bi-chevron-right"></i>
                     </a>
@@ -311,33 +312,8 @@
         </div>
     </div>
 
-    <!-- Bottom Navigation -->
-    <nav class="navbar fixed-bottom bg-white shadow-sm border-top py-1">
-        <div class="container">
-            <div class="d-flex justify-content-around w-100">
-                <a href="home.html" class="text-center text-muted d-flex flex-column align-items-center">
-                    <i class="bi bi-house-door fs-5"></i>
-                    <span class="small">Home</span>
-                </a>
-                <a href="map.html" class="text-center text-muted d-flex flex-column align-items-center">
-                    <i class="bi bi-map fs-5"></i>
-                    <span class="small">Map</span>
-                </a>
-                <a href="rewards.html" class="text-center text-muted d-flex flex-column align-items-center">
-                    <i class="bi bi-gift fs-5"></i>
-                    <span class="small">Rewards</span>
-                </a>
-                <a href="inbox.html" class="text-center text-muted d-flex flex-column align-items-center">
-                    <i class="bi bi-inbox fs-5"></i>
-                    <span class="small">Inbox</span>
-                </a>
-                <a href="profile.html" class="text-center text-primary d-flex flex-column align-items-center">
-                    <i class="bi bi-person-fill fs-5"></i>
-                    <span class="small">Profile</span>
-                </a>
-            </div>
-        </div>
-    </nav>
+    <!-- Bottom Navigation (rendered by js/ui.js respecting FEATURES flags) -->
+    <nav id="bottomNav" class="navbar fixed-bottom bg-white shadow-sm border-top py-1 helpon-bottom-nav" aria-label="Primary navigation"></nav>
 
     <script>
         document.addEventListener('DOMContentLoaded', function () {
@@ -797,7 +773,10 @@
         });
     </script>
     <script type="module">
+        import { renderBottomNav, applyFeatureFlags } from './js/ui.js';
         import { registerServiceWorker } from './js/pwa.js';
+        renderBottomNav('profile');
+        applyFeatureFlags();
         registerServiceWorker();
     </script>
 </body>

@@ -10,6 +10,7 @@
     <title>Inbox - HelpOn</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/style.css">
     <style>
         .message-card.unread {
             border-left: 4px solid #2563eb;
@@ -95,33 +96,8 @@
         </div>
     </main>
 
-    <!-- Bottom Navigation -->
-    <nav class="navbar fixed-bottom bg-white shadow-sm border-top py-1">
-        <div class="container">
-            <div class="d-flex justify-content-around w-100">
-                <a href="home.html" class="text-center text-muted d-flex flex-column align-items-center">
-                    <i class="bi bi-house-door fs-5"></i>
-                    <span class="small">Home</span>
-                </a>
-                <a href="map.html" class="text-center text-muted d-flex flex-column align-items-center">
-                    <i class="bi bi-map fs-5"></i>
-                    <span class="small">Map</span>
-                </a>
-                <a href="rewards.html" class="text-center text-muted d-flex flex-column align-items-center">
-                    <i class="bi bi-gift fs-5"></i>
-                    <span class="small">Rewards</span>
-                </a>
-                <a href="inbox.html" class="text-center text-primary d-flex flex-column align-items-center">
-                    <i class="bi bi-inbox-fill fs-5"></i>
-                    <span class="small">Inbox</span>
-                </a>
-                <a href="profile.html" class="text-center text-muted d-flex flex-column align-items-center">
-                    <i class="bi bi-person fs-5"></i>
-                    <span class="small">Profile</span>
-                </a>
-            </div>
-        </div>
-    </nav>
+    <!-- Bottom Navigation (rendered by js/ui.js respecting FEATURES flags) -->
+    <nav id="bottomNav" class="navbar fixed-bottom bg-white shadow-sm border-top py-1 helpon-bottom-nav" aria-label="Primary navigation"></nav>
 
     <script>
         document.addEventListener('DOMContentLoaded', async function () {
@@ -356,7 +332,10 @@
         });
     </script>
     <script type="module">
+        import { renderBottomNav, applyFeatureFlags } from './js/ui.js';
         import { registerServiceWorker } from './js/pwa.js';
+        renderBottomNav('inbox');
+        applyFeatureFlags();
         registerServiceWorker();
     </script>
 </body>

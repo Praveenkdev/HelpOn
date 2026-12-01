@@ -78,33 +78,8 @@
         </aside>
     </main>
 
-    <!-- Bottom Navigation -->
-    <nav class="navbar fixed-bottom bg-white shadow-sm border-top py-1" style="z-index: 1050;" aria-label="Primary navigation">
-        <div class="container">
-            <div class="d-flex justify-content-around w-100">
-                <a href="home.html" class="text-center text-muted d-flex flex-column align-items-center py-2 text-decoration-none">
-                    <i class="bi bi-house-door fs-5" aria-hidden="true"></i>
-                    <span class="small">Home</span>
-                </a>
-                <a href="map.html" class="text-center text-primary d-flex flex-column align-items-center py-2 text-decoration-none" aria-current="page">
-                    <i class="bi bi-map-fill fs-5" aria-hidden="true"></i>
-                    <span class="small">Map</span>
-                </a>
-                <a href="rewards.html" class="text-center text-muted d-flex flex-column align-items-center py-2 text-decoration-none">
-                    <i class="bi bi-gift fs-5" aria-hidden="true"></i>
-                    <span class="small">Rewards</span>
-                </a>
-                <a href="inbox.html" class="text-center text-muted d-flex flex-column align-items-center py-2 text-decoration-none">
-                    <i class="bi bi-inbox fs-5" aria-hidden="true"></i>
-                    <span class="small">Inbox</span>
-                </a>
-                <a href="profile.html" class="text-center text-muted d-flex flex-column align-items-center py-2 text-decoration-none">
-                    <i class="bi bi-person fs-5" aria-hidden="true"></i>
-                    <span class="small">Profile</span>
-                </a>
-            </div>
-        </div>
-    </nav>
+    <!-- Bottom Navigation (rendered by js/ui.js respecting FEATURES flags) -->
+    <nav id="bottomNav" class="navbar fixed-bottom bg-white shadow-sm border-top py-1 helpon-bottom-nav" aria-label="Primary navigation"></nav>
 
     <!-- Filter Modal (Offcanvas) -->
     <div class="offcanvas offcanvas-end filter-offcanvas" tabindex="-1" id="filterOffcanvas" aria-labelledby="filterOffcanvasTitle">
@@ -148,6 +123,7 @@
         import { MapManager } from './js/map_manager.js?v=3.1';
         import { initTelemetry } from './js/error_telemetry.js?v=3.1';
         import { escapeHtml, isSafeHttpsUrl } from './js/utils.js';
+        import { showToast, renderBottomNav, applyFeatureFlags } from './js/ui.js';
         import { registerServiceWorker } from './js/pwa.js';
 
         // Initialize Telemetry & PWA
@@ -155,6 +131,8 @@
         registerServiceWorker();
 
         document.addEventListener('DOMContentLoaded', () => {
+            renderBottomNav('map');
+            applyFeatureFlags();
             const emergencyListEl = document.getElementById('emergencyList');
             if (emergencyListEl) {
                 emergencyListEl.addEventListener('click', (event) => {
@@ -278,19 +256,6 @@
                 if (e.key === 'Enter') performSearch();
             };
         });
-
-        function showToast(m, t = 'info') {
-            const id = 't-' + Date.now();
-            const container = document.querySelector('.toast-container');
-            if (!container) return;
-            const allowedTypes = new Set(['info', 'success', 'warning', 'danger', 'primary', 'secondary']);
-            const safeType = allowedTypes.has(t) ? t : 'info';
-            container.insertAdjacentHTML('beforeend', `<div id="${id}" class="toast align-items-center text-bg-${safeType} border-0" role="alert"><div class="d-flex"><div class="toast-body"></div></div></div>`);
-            const node = document.getElementById(id);
-            node.querySelector('.toast-body').textContent = m;
-            (new bootstrap.Toast(node, { delay: 4000 })).show();
-            node.addEventListener('hidden.bs.toast', () => node.remove());
-        }
     </script>
 </body>
 </html>

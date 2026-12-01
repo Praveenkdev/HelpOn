@@ -17,43 +17,6 @@
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
     <style>
-        /* Wave animation for greeting */
-        @keyframes wave {
-            0%, 100% { transform: rotate(0deg); }
-            25% { transform: rotate(-15deg); }
-            75% { transform: rotate(15deg); }
-        }
-
-        .animate-wave {
-            display: inline-block;
-            transform-origin: bottom center;
-            animation: wave 1s ease-in-out infinite;
-        }
-
-        /* Custom SOS button shadow */
-        .btn-sos {
-            box-shadow: 0 4px 25px rgba(220, 53, 69, 0.5);
-            transition: transform 0.15s ease, box-shadow 0.15s ease;
-        }
-        .btn-sos:hover {
-            transform: scale(1.04);
-            box-shadow: 0 6px 30px rgba(220, 53, 69, 0.7);
-        }
-        .btn-sos:focus-visible,
-        button:focus-visible,
-        a:focus-visible,
-        select:focus-visible,
-        textarea:focus-visible,
-        input:focus-visible {
-            outline: 3px solid #1d4ed8;
-            outline-offset: 2px;
-        }
-        @media (prefers-reduced-motion: reduce) {
-            .animate-wave, .sos-active, .sos-indicator .dot {
-                animation: none !important;
-            }
-        }
-
         .sos-active {
             animation: pulse 1.5s infinite;
         }
@@ -201,8 +164,8 @@
             </div>
         </section>
 
-        <!-- Rewards Section -->
-        <section class="card mb-4 border-0 shadow-sm">
+        <!-- Rewards Section (deferred to v1.5+ unless FEATURES.rewards is enabled) -->
+        <section class="card mb-4 border-0 shadow-sm" data-feature="rewards">
             <div class="card-body">
                 <h2 class="h5 card-title fw-semibold mb-3">Your Rewards</h2>
                 <div class="d-flex justify-content-between mb-2">
@@ -263,33 +226,8 @@
         </div>
     </div>
 
-    <!-- Bottom Navigation -->
-    <nav class="navbar fixed-bottom bg-white shadow-sm border-top py-1" aria-label="Primary navigation">
-        <div class="container">
-            <div class="d-flex justify-content-around w-100">
-                <a href="home.html" class="text-center text-primary d-flex flex-column align-items-center py-2 text-decoration-none" aria-current="page">
-                    <i class="bi bi-house-door-fill fs-5" aria-hidden="true"></i>
-                    <span class="small">Home</span>
-                </a>
-                <a href="map.html" class="text-center text-muted d-flex flex-column align-items-center py-2 text-decoration-none">
-                    <i class="bi bi-map fs-5" aria-hidden="true"></i>
-                    <span class="small">Map</span>
-                </a>
-                <a href="rewards.html" class="text-center text-muted d-flex flex-column align-items-center py-2 text-decoration-none">
-                    <i class="bi bi-gift fs-5" aria-hidden="true"></i>
-                    <span class="small">Rewards</span>
-                </a>
-                <a href="inbox.html" class="text-center text-muted d-flex flex-column align-items-center py-2 text-decoration-none">
-                    <i class="bi bi-inbox fs-5" aria-hidden="true"></i>
-                    <span class="small">Inbox</span>
-                </a>
-                <a href="profile.html" class="text-center text-muted d-flex flex-column align-items-center py-2 text-decoration-none">
-                    <i class="bi bi-person fs-5" aria-hidden="true"></i>
-                    <span class="small">Profile</span>
-                </a>
-            </div>
-        </div>
-    </nav>
+    <!-- Bottom Navigation (rendered by js/ui.js respecting FEATURES flags) -->
+    <nav id="bottomNav" class="navbar fixed-bottom bg-white shadow-sm border-top py-1 helpon-bottom-nav" aria-label="Primary navigation"></nav>
 
     <!-- Toast Container -->
     <div class="toast-container position-fixed top-0 end-0 p-3" aria-live="polite" aria-atomic="true"></div>
@@ -311,6 +249,7 @@
             isSafeHttpsUrl
         } from './js/utils.js?v=5.0';
         import { initTelemetry } from './js/error_telemetry.js?v=5.0';
+        import { showToast, renderBottomNav, applyFeatureFlags } from './js/ui.js';
         import { registerServiceWorker } from './js/pwa.js';
 
         // Initialize Telemetry & PWA
@@ -327,6 +266,8 @@
         let userLon = DEFAULT_LOCATION.lon;
 
         document.addEventListener('DOMContentLoaded', async () => {
+            renderBottomNav('home');
+            applyFeatureFlags();
             console.log('[HelpOn] Home loading. Waiting for session...');
 
             // waitForSession() uses Supabase's built-in detectSessionInUrl
@@ -754,19 +695,6 @@
             if (realtimeEmergenciesChannel) supabase.removeChannel(realtimeEmergenciesChannel);
             if (locationSyncInterval) clearInterval(locationSyncInterval);
         });
-
-        function showToast(m, t = 'info') {
-            const id = 't-' + Date.now();
-            const container = document.querySelector('.toast-container');
-            if (!container) return;
-            const allowedTypes = new Set(['info', 'success', 'warning', 'danger', 'primary', 'secondary']);
-            const safeType = allowedTypes.has(t) ? t : 'info';
-            container.insertAdjacentHTML('beforeend', `<div id="${id}" class="toast align-items-center text-bg-${safeType} border-0" role="alert"><div class="d-flex"><div class="toast-body"></div></div></div>`);
-            const node = document.getElementById(id);
-            node.querySelector('.toast-body').textContent = m;
-            (new bootstrap.Toast(node, { delay: 3000 })).show();
-            node.addEventListener('hidden.bs.toast', () => node.remove());
-        }
     </script>
 </body>
 

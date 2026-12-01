@@ -1,12 +1,78 @@
-/* Small overrides to complement Bootstrap */
+/* HelpOn Shared Design Tokens & Core UI Styles */
 :root {
-    --bs-body-font-family: 'Segoe UI', system-ui, sans-serif;
+    --helpon-primary: #2563eb;
+    --helpon-primary-dark: #1e40af;
+    --helpon-danger: #dc3545;
+    --helpon-surface: #ffffff;
+    --helpon-bg: #f8fafc;
+    --helpon-text: #1e293b;
+    --helpon-muted: #475569;
+    --helpon-border: #e2e8f0;
+    --helpon-radius: 12px;
+    --bs-body-font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+/* Keyboard accessibility focus ring across all interactive controls */
+button:focus-visible,
+a:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+input:focus-visible {
+    outline: 3px solid var(--helpon-primary-dark);
+    outline-offset: 2px;
+}
+
+/* Primary Bottom Navigation */
+.helpon-bottom-nav,
+.navbar.fixed-bottom {
+    z-index: 1050;
+    border-top: 1px solid var(--helpon-border);
+}
+
+.helpon-bottom-nav i,
+.navbar.fixed-bottom i {
+    font-size: 1.25rem;
+}
+
+.helpon-bottom-nav .nav-item-link {
+    min-width: 48px;
+    min-height: 44px;
+}
+
+/* Shared Toast Styles */
+.toast-container {
+    z-index: 2000;
+}
+
+.custom-toast {
+    min-width: 300px;
+    border-radius: var(--helpon-radius) !important;
+    animation: slideInDown 0.3s ease-out;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Emergency Severity Badges */
+.badge-severity-high {
+    background-color: #dc3545;
+    color: #ffffff;
+}
+
+.badge-severity-medium {
+    background-color: #ffc107;
+    color: #1e293b;
+}
+
+.badge-severity-low {
+    background-color: #0dcaf0;
+    color: #1e293b;
 }
 
 /* Wave emoji animation */
-.wave {
+.wave,
+.animate-wave {
     display: inline-block;
-    animation: wave 2s infinite;
+    transform-origin: bottom center;
+    animation: wave 1.5s ease-in-out infinite;
 }
 
 @keyframes wave {
@@ -22,22 +88,15 @@
     }
 }
 
-/* Make bottom nav icons more prominent */
-.navbar.fixed-bottom i {
-    font-size: 1.25rem;
-}
-
 /* SOS button shadow */
 .btn-sos {
-    box-shadow: 0 4px 20px rgba(220, 53, 69, 0.3);
+    box-shadow: 0 4px 25px rgba(220, 53, 69, 0.45);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
-/* Custom Toast Styles */
-.custom-toast {
-    min-width: 300px;
-    border-radius: 12px !important;
-    animation: slideInDown 0.3s ease-out;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.15) !important;
+.btn-sos:hover {
+    transform: scale(1.04);
+    box-shadow: 0 6px 30px rgba(220, 53, 69, 0.65);
 }
 
 @keyframes slideInDown {
@@ -48,5 +107,15 @@
     to {
         transform: translate(-50%, 0);
         opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wave,
+    .animate-wave,
+    .sos-active,
+    .sos-indicator .dot,
+    .custom-toast {
+        animation: none !important;
     }
 }
