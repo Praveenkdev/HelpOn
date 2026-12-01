@@ -1,0 +1,1637 @@
+{
+  "version": 1,
+  "skills": {
+    "accessibility-engineering": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/accessibility-engineering/SKILL.md",
+      "computedHash": "8f3ebb98d62f8c55e67a61fcb8e23e9d9198333f7fb370f21578415fb4cad07f"
+    },
+    "agent-platform-agent-registry": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/agent-platform-agent-registry/SKILL.md",
+      "computedHash": "e7fa952fab609b0e27ebd48d91663029dd57ea7c3f18d32e2eb5fc81fbfc92df"
+    },
+    "agent-platform-alert-configuration": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/agent-platform-alert-configuration/SKILL.md",
+      "computedHash": "ab72f3caf4fe7ba52b9fb633c8702bf8bb0fb3936d403bb209192a0e962e1087"
+    },
+    "agent-platform-architecture": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/agent-platform-architecture/SKILL.md",
+      "computedHash": "cd82b0825bf81172209c6824d3efe8e4824c69f01ea6940a26406da5fb680d48"
+    },
+    "agent-platform-autorater-customization": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/agent-platform-autorater-customization/SKILL.md",
+      "computedHash": "e5df9db0ffc958141cf28f06bdb39a7650986ef86445e0915a53e596f5e127aa"
+    },
+    "agent-platform-deploy": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/agent-platform-deploy/SKILL.md",
+      "computedHash": "b9b57e23502de86019aedbdc080ad77e646994fb573bf4c9725b58ba63b5f015"
+    },
+    "agent-platform-endpoint-management": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/agent-platform-endpoint-management/SKILL.md",
+      "computedHash": "a031754a9db6fadb72faa24dbf51500b58b6af6b0329fb683a479f6e4cc15630"
+    },
+    "agent-platform-eval-flywheel": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/agent-platform-eval-flywheel/SKILL.md",
+      "computedHash": "7b8f63f53e428ee91e011da021ce8892b6b03c3e96a350c09b5b62f4363531e1"
+    },
+    "agent-platform-inference": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/agent-platform-inference/SKILL.md",
+      "computedHash": "543d625d4773bc1e177a2e6f3eaf7ff9a5c25c649f74c2f732c681ee7785da5e"
+    },
+    "agent-platform-migrate-from-ai-studio": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/agent-platform-migrate-from-ai-studio/SKILL.md",
+      "computedHash": "f4cb475af7794f3cb1c63935325c87208a86d02f635897ac0e84ba2fffc896ea"
+    },
+    "agent-platform-model-registry": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/agent-platform-model-registry/SKILL.md",
+      "computedHash": "3cdf3b60b89adf135757fff9b1dfd2c49fec56238c5cd645ed2798be319a2a5a"
+    },
+    "agent-platform-prompt-management": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/agent-platform-prompt-management/SKILL.md",
+      "computedHash": "8a38e38f0537776579061902a58101afc1e100cbfb007bd0e345f0aba52254d2"
+    },
+    "agent-platform-rag-engine-management": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/agent-platform-rag-engine-management/SKILL.md",
+      "computedHash": "c6c851e4a72b48916caa8a413a873346a7b223951593190d382520269531e282"
+    },
+    "agent-platform-skill-registry": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/agent-platform-skill-registry/SKILL.md",
+      "computedHash": "6d3384b598c0c51e3c6c59e74a15a12ed20b4c79cb0f96d5ffe84ccb47d9c99d"
+    },
+    "agent-platform-troubleshooting": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/agent-platform-troubleshooting/SKILL.md",
+      "computedHash": "370edf8a17b7e2e0b17f6019f78b84a18715b6cd672bea8f82261941ddf2b08b"
+    },
+    "agent-platform-tuning": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/agent-platform-tuning/SKILL.md",
+      "computedHash": "faf80ffbb563835f582259b239a80c94a91122d899dc9799742f289e720fa901"
+    },
+    "agent-platform-tuning-management": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/agent-platform-tuning-management/SKILL.md",
+      "computedHash": "6c7885dd209790b213f58648854d8ed3917f91303da4df82cda2c3b9766cc490"
+    },
+    "alloydb-basics": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/alloydb-basics/SKILL.md",
+      "computedHash": "28c340e060fd8dfbd588266d6b3c3c4cbf0999a7666f63fb7aa11abd5f127bcb"
+    },
+    "api-and-interface-design": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/api-and-interface-design/SKILL.md",
+      "computedHash": "0d823e9ff32f529f21492a3fd7635fc75b43ff1eb1788d4be0974bfa42e22ae3"
+    },
+    "api-gateway-backend-security-and-rate-limiting": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/api-gateway-backend-security-and-rate-limiting/SKILL.md",
+      "computedHash": "7f8268d5bd48ee95f83cfee175c1208b174d2c79c6b49d5885bde766c418ce03"
+    },
+    "api-gateway-mcp-server": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/api-gateway-mcp-server/SKILL.md",
+      "computedHash": "6c2294dbf44dfe58053134bd461822bdd8d482cb7f7a89713915917e17c4143e"
+    },
+    "api-gateway-openapi-spec-authoring": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/api-gateway-openapi-spec-authoring/SKILL.md",
+      "computedHash": "4828b08d1dfacbdd9b010569aad55c6413fb5243296307016f982d4f1324f8a9"
+    },
+    "api-gateway-troubleshooting": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/api-gateway-troubleshooting/SKILL.md",
+      "computedHash": "66a4da1eaaab3038aa031b0387b1f710d84c4af2eb3e76b5dc03b3ade16078cf"
+    },
+    "apigee-agent-gateway-governance": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/apigee-agent-gateway-governance/SKILL.md",
+      "computedHash": "551dc7d877bf0d708dbf6332c6f07d8332bd7bf7dc3b2419c805c538f65f01f2"
+    },
+    "application-design-center-design-deploy": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/application-design-center-design-deploy/SKILL.md",
+      "computedHash": "c144be42067bf1386a80f015870f5b8359493dfced237c462ed6756cbf5fb905"
+    },
+    "application-integration-authoring": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/application-integration-authoring/SKILL.md",
+      "computedHash": "498ff75c77c9098b3815de2e11cce409f9f580aa0cd9a4b03357b6d321433211"
+    },
+    "application-integration-basics": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/application-integration-basics/SKILL.md",
+      "computedHash": "b5ac88ce8da07f7b5c95328820d9cc800e5b7f45f78a04a060eb0715c74674f6"
+    },
+    "application-integration-troubleshooting": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/application-integration-troubleshooting/SKILL.md",
+      "computedHash": "d877bfe3f6f73566363ac1b9fc08cf21c3706f4a65f6ab91b900ab824726775e"
+    },
+    "assured-workloads-basics": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/assured-workloads-basics/SKILL.md",
+      "computedHash": "56e4c77e0b90cc17ca134d34bfff0e5d19376d628239fc242fa8f70b26f8e9ce"
+    },
+    "assuredworkloads-environment-assessor": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/assuredworkloads-environment-assessor/SKILL.md",
+      "computedHash": "194f4ac448aa7f3a61e5782deadc35b7271f49b89e9dfe8f124b6c9f46eb9c5b"
+    },
+    "assuredworkloads-frameworks-author": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/assuredworkloads-frameworks-author/SKILL.md",
+      "computedHash": "41118b10273607f78ea8aad0330dd0bbc18a7bf2c31c889993f6558b417737c3"
+    },
+    "assuredworkloads-frameworks-navigator": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/assuredworkloads-frameworks-navigator/SKILL.md",
+      "computedHash": "2143e0186b8bbaf9cd931bf277f88a246e71303f02f9f2b0da6a9a17806b05a5"
+    },
+    "bigquery-ai-ml": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/bigquery-ai-ml/SKILL.md",
+      "computedHash": "2e5f8469e1ff336e61685c4232a85882f08455af884ac3e89a108a238282c715"
+    },
+    "bigquery-basics": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/bigquery-basics/SKILL.md",
+      "computedHash": "ac8330f7ad754f0d358798ff9af1b0d3960b6d57f4dcc359d6ad9cf7fafe9c01"
+    },
+    "bigquery-bigframes": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/bigquery-bigframes/SKILL.md",
+      "computedHash": "8427db8c8ff3b7848fed980d7c3970889c6ffaea260b3c342d32bcf8556e05db"
+    },
+    "bigquery-migration-data-exporter": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/bigquery-migration-data-exporter/SKILL.md",
+      "computedHash": "5773456f645d22c14c7f4a79d2bead4bbad3f62a947f54c62981893eceeaadcb"
+    },
+    "bigquery-migration-data-loader": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/bigquery-migration-data-loader/SKILL.md",
+      "computedHash": "e4a99bd1a714c9a03ec5bd286b5b0411d71b161a589897ce9259f5f8aa7e2116"
+    },
+    "bigquery-migration-metadata-extractor": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/bigquery-migration-metadata-extractor/SKILL.md",
+      "computedHash": "c5a7bd33dcf0f373dca33a5b5dba25d0179fd038e844b4679cf0dc9ff7316086"
+    },
+    "bigquery-migration-sql-translator": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/bigquery-migration-sql-translator/SKILL.md",
+      "computedHash": "63202ea110be10f0fab1db649292280bacf9c12fdea18b5d5f26be7b75b51bde"
+    },
+    "bigquery-migration-validator": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/bigquery-migration-validator/SKILL.md",
+      "computedHash": "142be52affbb7207f266e3d2ce29638d048ff5089f00affb205849b18efc0d78"
+    },
+    "bigquery-observability": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/bigquery-observability/SKILL.md",
+      "computedHash": "49d2f866ebdc16716f0636d3aefb13b55b8342d5c22f8a6ac36d00f39a31f0d4"
+    },
+    "bigquery-optimization": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/bigquery-optimization/SKILL.md",
+      "computedHash": "5e7cf9019e6ae281c0ef72131d9d7fc8863f72f9cbd340e1c0aeee1aa6863308"
+    },
+    "bigquery-troubleshooting": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/bigquery-troubleshooting/SKILL.md",
+      "computedHash": "7532926c9ba47940a81925115205f6328aeb1a35da3cdf40d8b9048ee86fec25"
+    },
+    "bigquery-udfs": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/bigquery-udfs/SKILL.md",
+      "computedHash": "37f3d6a8ced5e1b88312c2b450b9805e8c3db9725c0eb93ed2ac264e1f30716b"
+    },
+    "bigtable-basics": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/bigtable-basics/SKILL.md",
+      "computedHash": "7b68e5e0cb8ca4cc973eacbeb72e91b9856bb697fcc58c7f2c26715ba6da8c6a"
+    },
+    "browser-testing-with-devtools": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/browser-testing-with-devtools/SKILL.md",
+      "computedHash": "4d2eceecc4549d78faa293a28c6a662d0c060dffbfa1b8805ee7572fffea1d9a"
+    },
+    "ci-cd-and-automation": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/ci-cd-and-automation/SKILL.md",
+      "computedHash": "1b77b30db272b1faad80409f1dfa78e57103a70171e87c7c0b4d64bd6557ca38"
+    },
+    "cloud-armor-crs-rule-upgrader": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/cloud-armor-crs-rule-upgrader/SKILL.md",
+      "computedHash": "6baa896b56d196e0bda499e7e18d93764d81e89afaeb3b6d41c87812f22e8430"
+    },
+    "cloud-build-basics": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/cloud-build-basics/SKILL.md",
+      "computedHash": "c1031f5faf531c13989d1340b34f2c24630eede8e966202a89e8a69f950dce75"
+    },
+    "cloud-databases-onboarding": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/cloud-databases-onboarding/SKILL.md",
+      "computedHash": "3a232cb05726e069ed9c6e44095da84c9d64a76d0655a04176ffedd53ecc6996"
+    },
+    "cloud-logging-configuration-basics": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/cloud-logging-configuration-basics/SKILL.md",
+      "computedHash": "84338104fa233935463e54da5aa87fd836b9d6cf03d00ee7ec01d766cdcabdd7"
+    },
+    "cloud-logging-cross-project-configuration": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/cloud-logging-cross-project-configuration/SKILL.md",
+      "computedHash": "2a9b588c7e7fd087929cc84b182545dfb86988ed92512d14ce09539b30a342e8"
+    },
+    "cloud-logging-finops": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/cloud-logging-finops/SKILL.md",
+      "computedHash": "0ec2438decb2248b0c357b59ef46b179c4b01e01f94e91ebd955f86068a1dfef"
+    },
+    "cloud-logging-query-generation": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/cloud-logging-query-generation/SKILL.md",
+      "computedHash": "739019186af77d82a159fa9102af19dcdf1743dc88096280b438fddeb89da330"
+    },
+    "cloud-monitoring-alert-configuration": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/cloud-monitoring-alert-configuration/SKILL.md",
+      "computedHash": "f16eed7f53ca93abf771e56e8dda128b82e25110295840bc0e140564d24bbb75"
+    },
+    "cloud-monitoring-chart-generation": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/cloud-monitoring-chart-generation/SKILL.md",
+      "computedHash": "deec6c001d422fa7740e70ed30bf3393030f6515e62f8e8279002f42563cc266"
+    },
+    "cloud-monitoring-list-time-series-request": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/cloud-monitoring-list-time-series-request/SKILL.md",
+      "computedHash": "527043ed71259dd433eb724b86e7669c69a2d5569ffff6dc1ca5e0d1957d8db3"
+    },
+    "cloud-monitoring-metric-selection": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/cloud-monitoring-metric-selection/SKILL.md",
+      "computedHash": "1faa9308b1feed6e01a9c4e9012c07bacf8dddfd7832927a38707f5e888158f5"
+    },
+    "cloud-monitoring-notification-channels-configuration": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/cloud-monitoring-notification-channels-configuration/SKILL.md",
+      "computedHash": "94dd300ea78bacf30f2320cf23a6f2a1a8e488885c78240243e6a7789c36efc1"
+    },
+    "cloud-monitoring-promql-query": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/cloud-monitoring-promql-query/SKILL.md",
+      "computedHash": "2697472f2fe632f8cedf9202148e9b6340a435ac8602750be2cd9547a12c565f"
+    },
+    "cloud-network-insights": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/cloud-network-insights/SKILL.md",
+      "computedHash": "9a2c77c509551ad7b9e4551a91c617d18779c70439ac06dba1a086218410716a"
+    },
+    "cloud-operator": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/cloud-operator/SKILL.md",
+      "computedHash": "e8af381804c6eec987ae0f160620cff65909e323465ffb577fac0aff0508d59e"
+    },
+    "cloud-operator-admin-setup": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/cloud-operator-admin-setup/SKILL.md",
+      "computedHash": "b170c8d81c9050c68cff0f1a5958fd27df244c1119535a4a54800c6fc755b7b4"
+    },
+    "cloud-operator-setup": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/cloud-operator-setup/SKILL.md",
+      "computedHash": "cf0f3e63c0e8d74e87aaa7160710178adb0651dad724d3a813a76c8f92a7dd4b"
+    },
+    "cloud-operator-share-context": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/cloud-operator-share-context/SKILL.md",
+      "computedHash": "bf1d32896e873bbf9a63cbdea7f9d27f0ec52664cdf2b1f35ecc4568cbf0f0fa"
+    },
+    "cloud-run-alert-configuration": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/cloud-run-alert-configuration/SKILL.md",
+      "computedHash": "af2edb0ca21a3ea6bf20ecc08ff160284ea51fcee43e1d2e0b631a85f4931864"
+    },
+    "cloud-run-basics": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/cloud-run-basics/SKILL.md",
+      "computedHash": "d8b8fa8d38255d5f377d0c590d3ea0a420437eeb6cbd6f2ffe80050619bf3e01"
+    },
+    "cloud-sql-basics": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/cloud-sql-basics/SKILL.md",
+      "computedHash": "32fd3e55f47155abdac914d9e8c7a7d6c4c472f466257d4737f7d3b9628e490a"
+    },
+    "cloud-trace-querying": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/cloud-trace-querying/SKILL.md",
+      "computedHash": "854ab7d338ba8052b1f75bb6711bbb1098f149daa5e6cc46c6aa7188b3d8b9cb"
+    },
+    "code-review-and-quality": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/code-review-and-quality/SKILL.md",
+      "computedHash": "97c53b1bfe3d3834f447ac245256d4304fa3bbd393457e7fd02adb6d518202b7"
+    },
+    "code-simplification": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/code-simplification/SKILL.md",
+      "computedHash": "e4c1f0c12274be9981e1301bfbb9b3112b63e2209413071728b132c9b4ee2f5b"
+    },
+    "compute-future-reservations": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/compute-future-reservations/SKILL.md",
+      "computedHash": "f2621b4d850527595beba55de2c2887a83ecc325413befd7d51fa51f93c237d8"
+    },
+    "compute-host-events-troubleshooting": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/compute-host-events-troubleshooting/SKILL.md",
+      "computedHash": "5fcec6e2d808d8eb3931f73808f1622de028717bf2f9e1016af72012ee5d44b9"
+    },
+    "compute-mig-autoscaling-troubleshooting": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/compute-mig-autoscaling-troubleshooting/SKILL.md",
+      "computedHash": "dcaa3ae1d8ca34e8cfc4ac64c6f412cd4de154c4c593df5caab52ec583cab2dd"
+    },
+    "compute-on-demand-reservations": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/compute-on-demand-reservations/SKILL.md",
+      "computedHash": "e65ad768c6ddd15645c6dd59a83a4aff4c04a8cb8f869e231275044ad62a7ca0"
+    },
+    "compute-resource-availability-troubleshooting": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/compute-resource-availability-troubleshooting/SKILL.md",
+      "computedHash": "e29bd40fd02697d4d7243a8d78dfd759e4d3215779c9e971597c408b4ffdc0be"
+    },
+    "compute-spot-capacity-advice": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/compute-spot-capacity-advice/SKILL.md",
+      "computedHash": "db58a31273d5b6b56e298e555bac257710dabd4510d8763e91b3eae5910a77df"
+    },
+    "compute-vm-creation": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/compute-vm-creation/SKILL.md",
+      "computedHash": "d51928e64a5f220619fb942e4181528f3c44e0aa72f915c498953abc96bf8347"
+    },
+    "constraint-driven-development": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/constraint-driven-development/SKILL.md",
+      "computedHash": "069b16cb617ff13c0d89b74acdcf5e05568d42b03441ab80119a21ee43490ae4"
+    },
+    "context-engineering": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/context-engineering/SKILL.md",
+      "computedHash": "7cea895d30d9b519abb3ddd7562d26ef91590ab4022d1460fed6ad70c264599a"
+    },
+    "data-manager-api-audience-ingestion": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/ads/data-manager-api-audience-ingestion/SKILL.md",
+      "computedHash": "fbe1f06132df4ac0dc1223f6de46ec5fda384e2228388ce36ef553ac8e228cb1"
+    },
+    "data-manager-api-event-ingestion": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/ads/data-manager-api-event-ingestion/SKILL.md",
+      "computedHash": "9408c92f707b5506d11afabbfb917f91398e391dca37f318c034b8644da5f4bd"
+    },
+    "data-manager-api-setup": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/ads/data-manager-api-setup/SKILL.md",
+      "computedHash": "a0236d0fc5678081c1f182ed4deb3e9c3bdd767322adbb8c9e37a9ade184471f"
+    },
+    "data-manager-api-troubleshooting": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/ads/data-manager-api-troubleshooting/SKILL.md",
+      "computedHash": "cc8d461c0fb9fcb1e701fca3bf72198c6fb848de6c949573cf33c69f452015d3"
+    },
+    "datalineage-bigquery-asset-impact-analysis": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/datalineage-bigquery-asset-impact-analysis/SKILL.md",
+      "computedHash": "8410c79d2919a7ff6f1e9d195cde41c3c5b56bf7f062a710df15f3ec020e0541"
+    },
+    "datalineage-summary": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/datalineage-summary/SKILL.md",
+      "computedHash": "a643989c5dc79b9cdc15ba63efbde3a5f135a8034785a37e182244a4249187a0"
+    },
+    "dbt-sf-to-bq-translator": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/dbt-sf-to-bq-translator/SKILL.md",
+      "computedHash": "2322dae0ab2165274ca8e375ea70c90102dae552ca00f2c77c1c928def2e5f3a"
+    },
+    "debugging-and-error-recovery": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/debugging-and-error-recovery/SKILL.md",
+      "computedHash": "2e0d6e8f4649e7c898de0ab2ee2c686008d34e87f9a9b83c959049a87e3f95c2"
+    },
+    "deprecation-and-migration": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/deprecation-and-migration/SKILL.md",
+      "computedHash": "5b6d695fac255087957d27b7006d5aba2dcafbfed0dd3bae93b10ae3a7547568"
+    },
+    "design-md": {
+      "source": "google-labs-code/stitch-skills",
+      "sourceType": "github",
+      "skillPath": "plugins/stitch-utilities/skills/design-md/SKILL.md",
+      "computedHash": "44af3e6e89a42a765d9cebf943f1e2ff3cdf43d1958341eb43fb7b74116f6691"
+    },
+    "detection-engineering-coverage-evaluation": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/detection-engineering-coverage-evaluation/SKILL.md",
+      "computedHash": "335d68dd1307a8798af703022d92066fb74f864eabac05287bb544087df41c25"
+    },
+    "developer-device-platform-basics": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/developer-device-platform-basics/SKILL.md",
+      "computedHash": "7f16e5a9870cfbfc5e351fbd6497b79f2df3739dc7dfa06ca7a403a2c5d81e7e"
+    },
+    "developer-device-platform-device-run": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/developer-device-platform-device-run/SKILL.md",
+      "computedHash": "f747efdd17f3f55793157be17ec63164c32d971f2cbabd5abb60955daa5eb5e3"
+    },
+    "developing-genkit-dart": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/developing-genkit-dart/SKILL.md",
+      "computedHash": "acc1759f34d5e7b53ed69775b1e09d8fdcf7f5d62f40b6987177e555db9e0b9b"
+    },
+    "developing-genkit-go": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/developing-genkit-go/SKILL.md",
+      "computedHash": "9ea7b39bb04f707d272e19ae19c9db023470b671661ebc0735eb363cd32d7291"
+    },
+    "developing-genkit-js": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/developing-genkit-js/SKILL.md",
+      "computedHash": "70fed53b50858cc706241a051d9c119ea6d49ca0d1662a57ab352cf526e77382"
+    },
+    "developing-genkit-python": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/developing-genkit-python/SKILL.md",
+      "computedHash": "44a1546f6979385ff8fc0c0d8ed75d6ef72dd4a92dbb4aa75902d3d5c94cfbd6"
+    },
+    "documentation-and-adrs": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/documentation-and-adrs/SKILL.md",
+      "computedHash": "d18839f61c631ba3b8c223e9ee159f454359cac9b8f0df8d39201298cd37f54c"
+    },
+    "doubt-driven-development": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/doubt-driven-development/SKILL.md",
+      "computedHash": "3d93ec151c6aa070f30920eeee39d8783bb5ab4e83edc98fffdb3921c3491edb"
+    },
+    "dpop-adoption": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/identity/dpop-adoption/SKILL.md",
+      "computedHash": "6a8ad2a8f470ef306611d5f48ddbeb98fce461afd9895b92c96efc1574483e11"
+    },
+    "egm-bootstrap": {
+      "source": "google/elephant-goldfish-model",
+      "sourceType": "github",
+      "skillPath": "skills/egm-bootstrap/SKILL.md",
+      "computedHash": "538bbb97caa7a8fed56d0cd47d26b12675dfb8296f7b1c2e43d4f95e5293ccfe"
+    },
+    "egm-brainstorm": {
+      "source": "google/elephant-goldfish-model",
+      "sourceType": "github",
+      "skillPath": "skills/egm-brainstorm/SKILL.md",
+      "computedHash": "3eb76c68356d71fd6c8f45fc1246419f3f50167cf0dd1b2b1f91066cb7873ae6"
+    },
+    "egm-draft": {
+      "source": "google/elephant-goldfish-model",
+      "sourceType": "github",
+      "skillPath": "skills/egm-draft/SKILL.md",
+      "computedHash": "69c89e803347d3c9b806f388602f2e9787fa110c5078e396c953c54185a636c5"
+    },
+    "egm-drift-report": {
+      "source": "google/elephant-goldfish-model",
+      "sourceType": "github",
+      "skillPath": "skills/egm-drift-report/SKILL.md",
+      "computedHash": "1903c7478004448a68004e1673b8ff9981b89cbb44a7dcefb5e228da4becb466"
+    },
+    "egm-lite": {
+      "source": "google/elephant-goldfish-model",
+      "sourceType": "github",
+      "skillPath": "skills/egm-lite/SKILL.md",
+      "computedHash": "e26e2d00afd5055233c1875764afadcdcbe7ce81dd620425f142489ce46b1045"
+    },
+    "egm-resolve": {
+      "source": "google/elephant-goldfish-model",
+      "sourceType": "github",
+      "skillPath": "skills/egm-resolve/SKILL.md",
+      "computedHash": "92df5a240c71551553350fb0b6a0e3bf20104434ff1251234b03831870e506f1"
+    },
+    "egm-review": {
+      "source": "google/elephant-goldfish-model",
+      "sourceType": "github",
+      "skillPath": "skills/egm-review/SKILL.md",
+      "computedHash": "8347e5d5139aa071387731f89d742cf43c2e31b6a3c50366770401782ec74ea1"
+    },
+    "egm-review-loop": {
+      "source": "google/elephant-goldfish-model",
+      "sourceType": "github",
+      "skillPath": "skills/egm-review-loop/SKILL.md",
+      "computedHash": "a19b7818e1e937ce33f87ba7f919156dd5c3352bd896cf2bc3f2deaea3587653"
+    },
+    "enhance-prompt": {
+      "source": "google-labs-code/stitch-skills",
+      "sourceType": "github",
+      "skillPath": "plugins/stitch-utilities/skills/enhance-prompt/SKILL.md",
+      "computedHash": "28c47bcbc0e8d81f48fbbbe41d227efe4018a32c5d4674b0d052a70d215072d3"
+    },
+    "finding-google-skills": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/developers/finding-google-skills/SKILL.md",
+      "computedHash": "1b75085cafbf7443219dd15c65ff6095e29c99c5f688833a88a16e9345ed35f4"
+    },
+    "firebase-basics": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/firebase-basics/SKILL.md",
+      "computedHash": "0c216bd5669e0ad5d3b47a0e6b6d94352a87442979d9ca596d9143f551b740f9"
+    },
+    "frontend-ui-engineering": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/frontend-ui-engineering/SKILL.md",
+      "computedHash": "aa6c5b360c64c0de98a9e6963cab65c36ded8253fec2cee7b808f1a0677220ed"
+    },
+    "gcloud": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/gcloud/SKILL.md",
+      "computedHash": "e5d53270484421fc72895ea08c13eb7d010ee17a717336e5bd15c4e29268d486"
+    },
+    "gemini-agents-api": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/gemini-agents-api/SKILL.md",
+      "computedHash": "4ca5c536d7465af42f3cb42f01507d14e31cb5c7f5a6ae155ab28323a17ef3dd"
+    },
+    "gemini-api": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/gemini-api/SKILL.md",
+      "computedHash": "45254fabf15486304870cf47d9b8d1acb93a36da5c1f01dc119efa318e267e7e"
+    },
+    "gemini-api-cli": {
+      "source": "google-gemini/gemini-skills",
+      "sourceType": "github",
+      "skillPath": "skills/gemini-api-cli/SKILL.md",
+      "computedHash": "ace62d44522f0a6b6cf2bdd8b5473c8ce6eae8c0021a879dca209131de6abbb0"
+    },
+    "gemini-api-dev": {
+      "source": "google-gemini/gemini-skills",
+      "sourceType": "github",
+      "skillPath": "skills/gemini-api-dev/SKILL.md",
+      "computedHash": "8556df321cd072eb71a49194cb2013be013ae4c4a90c2bd1d742f37e9403a666"
+    },
+    "gemini-interactions-api": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/gemini-interactions-api/SKILL.md",
+      "computedHash": "859562c457149fc2bb5fb3123fbf6ef741aa4dac9a827c7ad8893fb4e757aad5"
+    },
+    "gemini-live-api": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/gemini-live-api/SKILL.md",
+      "computedHash": "85daf5d7582090e903f39db1e8d5264b2da37a83a435b6aeadf13785be9a000c"
+    },
+    "gemini-live-api-dev": {
+      "source": "google-gemini/gemini-skills",
+      "sourceType": "github",
+      "skillPath": "skills/gemini-live-api-dev/SKILL.md",
+      "computedHash": "02359b225293aad871467be71bdee778f065849d76269b2f9d3eda0bf53d37eb"
+    },
+    "gemini-omni-flash-api": {
+      "source": "google-gemini/gemini-skills",
+      "sourceType": "github",
+      "skillPath": "skills/gemini-omni-flash-api/SKILL.md",
+      "computedHash": "f1e6fd53c552b0364e62105ff95b11c788ac0773b36b79285ae9a727489ae326"
+    },
+    "gerrit-code-review": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/developers/gerrit-code-review/SKILL.md",
+      "computedHash": "cd8792c360c11405b85e28678ccd9472a5be11ebacfb8da6d3377f25c3fbc8fb"
+    },
+    "git-workflow-and-versioning": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/git-workflow-and-versioning/SKILL.md",
+      "computedHash": "620a972a0163372c263bf3cd31e9766573353b6d93210ff34812e83c300fba89"
+    },
+    "gke-ai-troubleshooting-handle-disruption-gpu-tpu": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/gke-ai-troubleshooting-handle-disruption-gpu-tpu/SKILL.md",
+      "computedHash": "b338077c5e664ebc73049bed43f5c527a704c709dfd42eb390a70c75a0203c5e"
+    },
+    "gke-ai-troubleshooting-jobset-interruption": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/gke-ai-troubleshooting-jobset-interruption/SKILL.md",
+      "computedHash": "4d13d35adb2e8390a14f952b67330c8423844e32e9c63b1ff9dca7e5e9387fd3"
+    },
+    "gke-ai-troubleshooting-node-unresponsive-timeout": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/gke-ai-troubleshooting-node-unresponsive-timeout/SKILL.md",
+      "computedHash": "e34e4be10129d6af7a81d322eac7c0b8cd46e10ac1d836a890218c14e62107ea"
+    },
+    "gke-ai-troubleshooting-tpu-dynamic-slices-monitoring": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/gke-ai-troubleshooting-tpu-dynamic-slices-monitoring/SKILL.md",
+      "computedHash": "346319867d703bd1fa63bcf8b9dc901e5a163bd9740dc8bfb763c0bf33d74a6a"
+    },
+    "gke-ai-troubleshooting-tpu-metrics-monitoring": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/gke-ai-troubleshooting-tpu-metrics-monitoring/SKILL.md",
+      "computedHash": "98e5b77ab6e7f55e91f8bb329423f37100a7c092f94c6b2a545a687265df0584"
+    },
+    "gke-ai-troubleshooting-tpu-mxla-hang": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/gke-ai-troubleshooting-tpu-mxla-hang/SKILL.md",
+      "computedHash": "2291eef736909d0f6a71196e90a17db8185b3e902edab51794643273d4cf1298"
+    },
+    "gke-ai-troubleshooting-tpu-partition-overlap": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/gke-ai-troubleshooting-tpu-partition-overlap/SKILL.md",
+      "computedHash": "6a795c78e5ca246bce7e3d17c939b2061ee35ef066b9481a2380e854ab9636b9"
+    },
+    "gke-ai-troubleshooting-tpu-performance-degradation": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/gke-ai-troubleshooting-tpu-performance-degradation/SKILL.md",
+      "computedHash": "e4178a185f288d790516dcaf6306492d435b05adce8966102ab1ebbf50df757e"
+    },
+    "gke-ai-troubleshooting-tpu-reservation-stockout": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/gke-ai-troubleshooting-tpu-reservation-stockout/SKILL.md",
+      "computedHash": "646cbba39eb9b1b8c18d240e393a665b80ef77ef00c6697fdba03af9816f70c5"
+    },
+    "gke-ai-troubleshooting-tpu-slice-mig-stuck-updating": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/gke-ai-troubleshooting-tpu-slice-mig-stuck-updating/SKILL.md",
+      "computedHash": "65493a9b11ae6a110313889c19f4593ea1089740a876fd6cab9c0d226ed870c5"
+    },
+    "gke-ai-troubleshooting-tpu-vbar-oom": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/gke-ai-troubleshooting-tpu-vbar-oom/SKILL.md",
+      "computedHash": "da7b92e251a40e8c42b117cd09e6fe6565bad172e1030795ae8d730dbf83a8ca"
+    },
+    "gke-ai-troubleshooting-tpu-vm-repair-stuck": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/gke-ai-troubleshooting-tpu-vm-repair-stuck/SKILL.md",
+      "computedHash": "d7eb24a5f5c923bdc038828235aa74f6109e9d0e30ec19069b35105a565dcb88"
+    },
+    "gke-alert-configuration": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/gke-alert-configuration/SKILL.md",
+      "computedHash": "a722f0ca027b9f210308c07827d8061c204d5850c24d5b0af3d06630942778d1"
+    },
+    "gke-app-onboarding": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/gke-app-onboarding/SKILL.md",
+      "computedHash": "4088ecbf3ae183377784a8309d8ae9c6eac2d3a944da77620f02a780615d4c16"
+    },
+    "gke-backup-dr": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/gke-backup-dr/SKILL.md",
+      "computedHash": "fcabf62328085de5cab1c46e1a83a3f17d59d81d08862d69194b8b501d6bdebb"
+    },
+    "gke-basics": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/gke-basics/SKILL.md",
+      "computedHash": "dd718c0ee5b86c3e977ae02643fda24658b072fc5762b531a51f886786f16d10"
+    },
+    "gke-batch-hpc": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/gke-batch-hpc/SKILL.md",
+      "computedHash": "df5168c35af42408e84a95a5698fb6286bde27485759e0881846b380e72a0581"
+    },
+    "gke-capacity-triage": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/gke-capacity-triage/SKILL.md",
+      "computedHash": "e89d801ac19bc4bf55642a538fcfc212e0d54c4deae409f8b3c04e09f99c4703"
+    },
+    "gke-cluster-autoscaler": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/gke-cluster-autoscaler/SKILL.md",
+      "computedHash": "bdac3a2aefdc0a807f1b7d084a56615cb2f6a83c0ee26797004d8e02d8f121de"
+    },
+    "gke-cluster-creation": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/gke-cluster-creation/SKILL.md",
+      "computedHash": "5e92322ef3b7577f77e835fe08616a8cfc0dfacd703875323f1a67454a755c49"
+    },
+    "gke-compute-classes": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/gke-compute-classes/SKILL.md",
+      "computedHash": "d3a20edf962628fa0c8800b5fab5ec31d4ab40f649e5035e2d769a65d21bcd3e"
+    },
+    "gke-cost-analysis": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/gke-cost-analysis/SKILL.md",
+      "computedHash": "39d17928c14dfc830f2597049bccd12332cd4822f1b9631d70c9655fd80815a3"
+    },
+    "gke-cost-optimization": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/gke-cost-optimization/SKILL.md",
+      "computedHash": "018358d31fb9e5c6ae3efb73f24d46610c999db7c39d24df0c7f0f7db8bd1015"
+    },
+    "gke-custom-golden-image-discovery": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/gke-custom-golden-image-discovery/SKILL.md",
+      "computedHash": "14e33c8efb6419944d9271813c39e8e09a422192091253ee7c9ba15c78eb799d"
+    },
+    "gke-golden-path": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/gke-golden-path/SKILL.md",
+      "computedHash": "19149c4b82dfb66a729e56367b0c0c96bd4d52c60e14eea02980bdce791344c6"
+    },
+    "gke-inference": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/gke-inference/SKILL.md",
+      "computedHash": "bbeb0d49f668536b25272b5613e2c5884a45ec3b9eb9e218b460026a5f96c13a"
+    },
+    "gke-kueue-troubleshooting": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/gke-kueue-troubleshooting/SKILL.md",
+      "computedHash": "35ba6f121870244661bb88b67fbad1991dc5836154cfa9cbdcc866e79bc8935c"
+    },
+    "gke-manifest-generation": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/gke-manifest-generation/SKILL.md",
+      "computedHash": "6a850fe2ac019c36f6864a051563b2e74ed0949df53d6e8d8d70149c008fc821"
+    },
+    "gke-multitenancy": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/gke-multitenancy/SKILL.md",
+      "computedHash": "d9096fb40d519617125fe6a3b74279360bfff5a62476c1b425f9d1f95772a13f"
+    },
+    "gke-networking": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/gke-networking/SKILL.md",
+      "computedHash": "63cc0a331db53397d75c2d42e2513a5bf91df09c4fb81e3eb8ec08fe11a5ccfe"
+    },
+    "gke-node-notready": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/gke-node-notready/SKILL.md",
+      "computedHash": "83ab4b712e3b5d4f2407be9a264a024d5060bacf464639c305bec6a5df2153d5"
+    },
+    "gke-observability": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/gke-observability/SKILL.md",
+      "computedHash": "bb0a9250481d58aff17181d2fac2ba3d307cc999bc15e539685f019569f4513b"
+    },
+    "gke-platform-security": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/gke-platform-security/SKILL.md",
+      "computedHash": "4c882fe2ab7fdaf40c47ca57306776f6043ba82024a956f9412bf64c83976486"
+    },
+    "gke-productionize": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/gke-productionize/SKILL.md",
+      "computedHash": "5f6188c7043d27e4d53917d3d0f5563e4c740727ac083be1449655883111abba"
+    },
+    "gke-service-networking": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/gke-service-networking/SKILL.md",
+      "computedHash": "38b43e26d5de37ca7cae9c70908dd6c3e2c0b7d7fb06f653556a2897d75fba7a"
+    },
+    "gke-statefulset-without-probes": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/gke-statefulset-without-probes/SKILL.md",
+      "computedHash": "229b139566ea679b89b1c2358aeec6cbcb3587bdc8e9e83c2ce039099f1c1b69"
+    },
+    "gke-storage": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/gke-storage/SKILL.md",
+      "computedHash": "80ba60546000c988d93e1dab0d8b33bba55156f6a1586b5a1b76b62965a5133b"
+    },
+    "gke-storage-troubleshooting": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/gke-storage-troubleshooting/SKILL.md",
+      "computedHash": "21fa8509510c6cf66023896c720d3729f54db7348908fc60866de3ecea7af138"
+    },
+    "gke-unprotected-statefulset": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/gke-unprotected-statefulset/SKILL.md",
+      "computedHash": "9e8cc155beadfe7fcd6d0daa97c99928970685c08f472ae7409154a26f3efec9"
+    },
+    "gke-upgrades": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/gke-upgrades/SKILL.md",
+      "computedHash": "e70fe93d36962e541ccdd18583f7073671a55f66a3dba289386881dd1163e448"
+    },
+    "gke-workload-identity": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/gke-workload-identity/SKILL.md",
+      "computedHash": "2a0b74c5d834a999567dbf6c8d3e97b877a359e13349c1cdd0664ba175c41272"
+    },
+    "gke-workload-scaling": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/gke-workload-scaling/SKILL.md",
+      "computedHash": "a58ad08a438491836e8a05e856e0a6de1bcb240f2322ef7b0df5860254381164"
+    },
+    "gke-workload-scaling-troubleshooting": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/gke-workload-scaling-troubleshooting/SKILL.md",
+      "computedHash": "83d2450be7a8bfdff0c90cc443fb6dfafbd931db090a5c1f5cc15788a9cf2493"
+    },
+    "gke-workload-security": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/gke-workload-security/SKILL.md",
+      "computedHash": "d853da6a74c14cfb0b996cee37f2b14e89553654aa5a754761ad122b11edba1e"
+    },
+    "gke-workload-troubleshooting": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/gke-workload-troubleshooting/SKILL.md",
+      "computedHash": "86f8f0d59eea99cb0f3bcb88673ccc6f86d8f37ae7a86656baea69326cdefbb1"
+    },
+    "google-ads-api-account-diagnostics": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/ads/google-ads-api-account-diagnostics/SKILL.md",
+      "computedHash": "f48aa2cf4aa12b4d47e95af93950a05480b0c67773773cfa75d59d40825eb44f"
+    },
+    "google-ads-api-mcp-setup": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/ads/google-ads-api-mcp-setup/SKILL.md",
+      "computedHash": "3059a25eae494211eefb8785a9133c63bbf21f8bbda1de148dc1eb8e33819877"
+    },
+    "google-ads-api-quickstart": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/ads/google-ads-api-quickstart/SKILL.md",
+      "computedHash": "f58d2d943d6e7afbaae9c4a5ff367359a98d82d7fb34eb97c369db7dce2f16b5"
+    },
+    "google-agents-cli-onboarding": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/google-agents-cli-onboarding/SKILL.md",
+      "computedHash": "d79a6cb33a89e14328c5a27fdb5dd7274e79c8b65533fbe03b8a24552a23011c"
+    },
+    "google-analytics-admin-api-basics": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/analytics/google-analytics-admin-api-basics/SKILL.md",
+      "computedHash": "c38719af0b32189b464ad0ca3431364ab9f34d6ece9d13956a671ccf5c73439b"
+    },
+    "google-analytics-data-api-basics": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/analytics/google-analytics-data-api-basics/SKILL.md",
+      "computedHash": "1de06b84080369f3c3df1f1f8ff0de6e60f528986e8aeb5d6fb9da466796e687"
+    },
+    "google-cicd-deploy": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/google-cicd-deploy/SKILL.md",
+      "computedHash": "5d9d9938f9ec1dd7cb3c218f626b36b17f3f131fc69e7917615deda446d7c939"
+    },
+    "google-cicd-pipeline-design": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/google-cicd-pipeline-design/SKILL.md",
+      "computedHash": "4230d46f83fa2e6170499be80d26767fdd30d629255059ac5003a628038433aa"
+    },
+    "google-cicd-release-orchestration": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/google-cicd-release-orchestration/SKILL.md",
+      "computedHash": "0ba0685085fb60620a6659e3f8bc295690948bab3cdcc2e40543f6933585af8d"
+    },
+    "google-cicd-terraform": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/google-cicd-terraform/SKILL.md",
+      "computedHash": "55a32b536a50f6a466abc9bf28870326d9a5a4b420ab0ec5a96ff9b9146978f1"
+    },
+    "google-cloud-filestore-auditing": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/google-cloud-filestore-auditing/SKILL.md",
+      "computedHash": "d308d2415b942dd8a087f0281923cfd83314492115bfb47b3c20d01f51f83fac"
+    },
+    "google-cloud-filestore-autoscale": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/google-cloud-filestore-autoscale/SKILL.md",
+      "computedHash": "3d9aae56354a63da4962b2f6a441812cc914896f118cfcb650910669134e62a9"
+    },
+    "google-cloud-filestore-log-troubleshooting": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/google-cloud-filestore-log-troubleshooting/SKILL.md",
+      "computedHash": "b92cf560bf3ceaded6b56b68fbe78f1c11b860799d9dfbcd3f0e82a4ff48fe3a"
+    },
+    "google-cloud-filestore-nfs-browser": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/google-cloud-filestore-nfs-browser/SKILL.md",
+      "computedHash": "8c524681b20bab76a4b86410e7d90e54b568a026ddb0681c547ab3e674e21b0a"
+    },
+    "google-cloud-global-frontend-configuration": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/google-cloud-global-frontend-configuration/SKILL.md",
+      "computedHash": "e4f50d5596b209554b1e9ef101e0242ea52148453271522dbd0090cada1731c8"
+    },
+    "google-cloud-networking-observability": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/google-cloud-networking-observability/SKILL.md",
+      "computedHash": "9fa81748b0aa5bcfab5cf38ad4a7b6891c4b1bea542427666b1d63ebe4b5bf36"
+    },
+    "google-cloud-recipe-auth": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/google-cloud-recipe-auth/SKILL.md",
+      "computedHash": "65402bcfd0096c5aa773809b1b1e84c2fe17391eadfaa858d65107303f8ec452"
+    },
+    "google-cloud-recipe-foundation-builder": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/google-cloud-recipe-foundation-builder/SKILL.md",
+      "computedHash": "3bf9ee619c492d8ca863f48882bcbd3265eb04c6d3405d051629b3478a4ecda4"
+    },
+    "google-cloud-recipe-onboarding": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/google-cloud-recipe-onboarding/SKILL.md",
+      "computedHash": "a3ae2deb877ba8351a1871dcbf1c991f31cf4d88fcc333f0279f263ca6b57047"
+    },
+    "google-cloud-release-radar": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/google-cloud-release-radar/SKILL.md",
+      "computedHash": "3477b92158454bbb7d05198999a80822e33487a4816f9e12bdee011681bce246"
+    },
+    "google-cloud-scc-query": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/google-cloud-scc-query/SKILL.md",
+      "computedHash": "9d4a49fac2a5a0ffbed8a3592ae00a8bf4cd6ea3604411b74d17f4c258215b14"
+    },
+    "google-cloud-scc-remediation": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/google-cloud-scc-remediation/SKILL.md",
+      "computedHash": "2d6c5cf76db3d59264d05af3368fa1ec328a562599dec3d0ecff12f292054233"
+    },
+    "google-cloud-slo-alert-configuration": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/google-cloud-slo-alert-configuration/SKILL.md",
+      "computedHash": "6426a29e1c42945bd12990d571735428245040c6ac1dc0752bf0048bb9951931"
+    },
+    "google-cloud-solution-agentic-ai-bidirectional-streaming": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/google-cloud-solution-agentic-ai-bidirectional-streaming/SKILL.md",
+      "computedHash": "883c8429c4ac8ba014d8e4512635f5d5cfa67976ba9d2ac5d49de2c78ef14964"
+    },
+    "google-cloud-solution-agentic-ai-borderless-data-lakehouse": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/google-cloud-solution-agentic-ai-borderless-data-lakehouse/SKILL.md",
+      "computedHash": "ba20999d70b335eee8447032566a88787f624f7c441ab0480ed4782602afaec3"
+    },
+    "google-cloud-solution-agentic-ai-data-science-workflow": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/google-cloud-solution-agentic-ai-data-science-workflow/SKILL.md",
+      "computedHash": "2296e75ebbf82e8913cccea0d78aebd6ed32cbcb1908913dacbbb950df30764e"
+    },
+    "google-cloud-solution-agentic-analytics-spark-knowledge-catalog": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/google-cloud-solution-agentic-analytics-spark-knowledge-catalog/SKILL.md",
+      "computedHash": "bb28e263fa8182b21cb7723237b95d334928a0f55733101d47c3c4e4c2d07309"
+    },
+    "google-cloud-solution-architecture": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/google-cloud-solution-architecture/SKILL.md",
+      "computedHash": "fde49c59e514c42fbc1d9829c1f1c7a74518c1ac59c1893e3c4d7fe26b19f882"
+    },
+    "google-cloud-solution-build-deploy-agents": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/google-cloud-solution-build-deploy-agents/SKILL.md",
+      "computedHash": "f53ec737fd03a30707b32c721df1d672aaf47e6523e5b370c2db87634705f7f9"
+    },
+    "google-cloud-solution-event-driven-decoupling": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/google-cloud-solution-event-driven-decoupling/SKILL.md",
+      "computedHash": "0a0e0623fb8b8ddec617298078ee8c725cca740cd86487eb06d81eb307c7d749"
+    },
+    "google-cloud-solution-guided-gke-ai-migration": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/google-cloud-solution-guided-gke-ai-migration/SKILL.md",
+      "computedHash": "14671c5716fd9c0c2039bf35ad5f238dc9823aa90117a144a8e46e917cdc23b0"
+    },
+    "google-cloud-solution-hybrid-search-alloydb": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/google-cloud-solution-hybrid-search-alloydb/SKILL.md",
+      "computedHash": "4abada19c91a8100db3b834adbc30fef3a343ca00729d992d148ffbd2ab8c019"
+    },
+    "google-cloud-solution-multi-agent-security": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/google-cloud-solution-multi-agent-security/SKILL.md",
+      "computedHash": "c3c79c1440ebd3183454b6945b6b39ecce8938b7cb06c4099986e2ee8947699b"
+    },
+    "google-cloud-solution-n-tier-serverless-web-app": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/google-cloud-solution-n-tier-serverless-web-app/SKILL.md",
+      "computedHash": "6dcbb9c94e83362f1b52f93c31619b454228b35b4d637b77505ba986e3627048"
+    },
+    "google-cloud-solution-rag-enterprise-search-gke-sqldb": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/google-cloud-solution-rag-enterprise-search-gke-sqldb/SKILL.md",
+      "computedHash": "6ea858cecc933d5f8f0a418d910421c28e1baffc768499df8e80464c704429a5"
+    },
+    "google-cloud-storage-basics": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/google-cloud-storage-basics/SKILL.md",
+      "computedHash": "107052d1100ea32e89811e2606bcae668055a7006c0a8bd9f2e343483a9b30af"
+    },
+    "google-cloud-storage-bucket-architect": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/google-cloud-storage-bucket-architect/SKILL.md",
+      "computedHash": "f35cebf5073c9ff3a177c07974e029da9f9c55d9d1668a5b867c4bf39439219f"
+    },
+    "google-cloud-storage-diagnostic": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/google-cloud-storage-diagnostic/SKILL.md",
+      "computedHash": "c8b9a0bffe179610fb8b371310115cc37a4adb73a5b11460d8cb6675b837bcdc"
+    },
+    "google-cloud-storage-fuse": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/google-cloud-storage-fuse/SKILL.md",
+      "computedHash": "4f37cb021e5430d3c5eab7c6ac04a1dafeb62cc4ae69c444c4700230388dfdee"
+    },
+    "google-cloud-waf-cost-optimization": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/google-cloud-waf-cost-optimization/SKILL.md",
+      "computedHash": "2631f2b1028a707086b567cbcfb8f4cafa479b63430594ca2eb9695a34477deb"
+    },
+    "google-cloud-waf-operational-excellence": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/google-cloud-waf-operational-excellence/SKILL.md",
+      "computedHash": "367bd456a34d26c6897dc339ce53cfa1377b88b13f3fd1a13ae656c6dbef7a66"
+    },
+    "google-cloud-waf-performance-optimization": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/google-cloud-waf-performance-optimization/SKILL.md",
+      "computedHash": "e94d58571c17f320cc814b0f825720f49cbe285a6ebeeb1f3b7b78c772d9db4f"
+    },
+    "google-cloud-waf-reliability": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/google-cloud-waf-reliability/SKILL.md",
+      "computedHash": "21e697367028c21cd5f792f133b459884032b2b27e15dce7825ff6950cec2750"
+    },
+    "google-cloud-waf-security": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/google-cloud-waf-security/SKILL.md",
+      "computedHash": "126ca8afe839b8ade5d1b1ce073982e280b01c0848b88f7da6301b353c7e9d3c"
+    },
+    "google-cloud-waf-sustainability": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/google-cloud-waf-sustainability/SKILL.md",
+      "computedHash": "b72c085eec4a54bdf6d6383a930b246cc3c2c4fcfd951c3118b0edd29f3c364c"
+    },
+    "google-mobile-ads-android-migrate-to-next-gen": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/ads/google-mobile-ads-android-migrate-to-next-gen/SKILL.md",
+      "computedHash": "f7444b4cc6cc173fc44c62cba668cba583ccf3c100bde6daab2b5aa046b79fd3"
+    },
+    "google-mobile-ads-banner": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/ads/google-mobile-ads-banner/SKILL.md",
+      "computedHash": "6be8d4bdfc5510a1243b3559220d11ff546cdfa7694d5becd2a9b89dd15ecd9f"
+    },
+    "google-mobile-ads-get-started": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/ads/google-mobile-ads-get-started/SKILL.md",
+      "computedHash": "3a3f3ff0cc4f3fd0c9173f6b862cf31938e7ce7b3c301e897c71909c5c3da105"
+    },
+    "google-mobile-ads-interstitial": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/ads/google-mobile-ads-interstitial/SKILL.md",
+      "computedHash": "d02831f795ee679b39aa05ef6f4b1028aced778ccf8d18f27909aee3bd22d173"
+    },
+    "google-mobile-ads-rewarded": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/ads/google-mobile-ads-rewarded/SKILL.md",
+      "computedHash": "f1f4e6ce2cbd23e67150a01d428dd9eb7b40572db1c352596b27ecc96727118d"
+    },
+    "google-mobile-ads-validate": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/ads/google-mobile-ads-validate/SKILL.md",
+      "computedHash": "d12fbc9e3f884c5d8e43455baf26cbef95d4e3cd0a116d2b362da267ef7d5b47"
+    },
+    "iam-helper-for-policy-management": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/iam-helper-for-policy-management/SKILL.md",
+      "computedHash": "2f8d898e10b1762233f09e4939592ee8eff4b18a6e0a1e67ad95fd098d38ce7b"
+    },
+    "iam-helper-for-policy-simulator": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/iam-helper-for-policy-simulator/SKILL.md",
+      "computedHash": "ddff9ccd13aede3bd3511e87b8dccdf801cd6888401c7e06a5afae9a17d623c8"
+    },
+    "iam-helper-for-privileged-access-management": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/iam-helper-for-privileged-access-management/SKILL.md",
+      "computedHash": "5bed3980a8c654eed72e940d305135e963d78e9e6ec9602f58d90f7489cec7b9"
+    },
+    "iam-helper-for-troubleshooting": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/iam-helper-for-troubleshooting/SKILL.md",
+      "computedHash": "3f770ee3ff00302c4a76598d7f3bbfd064cfe4cf54a7e962dbcee4c00f942cf3"
+    },
+    "iap-agent-platform-troubleshooting": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/iap-agent-platform-troubleshooting/SKILL.md",
+      "computedHash": "9e851f2d71b24299c1e5864381d68c2f44a6b1f6306ed0b61c7190d2a8b2de9f"
+    },
+    "idea-refine": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/idea-refine/SKILL.md",
+      "computedHash": "f4400771e231aeaa6d954cc41ea5845b71d96d8f4d1df5e312849cd75bff97dd"
+    },
+    "ima-dai-sdk": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/ads/ima-dai-sdk/SKILL.md",
+      "computedHash": "c1da08c030417947607236307a81b1ee010161d4cea3b87926a30fb06ce06a06"
+    },
+    "ima-sdk-client-side": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/ads/ima-sdk-client-side/SKILL.md",
+      "computedHash": "846e77560a73768f0c84af6262b2c1456c67d5565cdd2bcf4d2bbbb6622f9bd2"
+    },
+    "incremental-implementation": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/incremental-implementation/SKILL.md",
+      "computedHash": "54ed2b3e2a0c6e57f8a783ada166790cdf8a68e58f4b75fc193940012b937159"
+    },
+    "interview-me": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/interview-me/SKILL.md",
+      "computedHash": "4229002dd862e6e037c8a01c3e31d9af097465c58b2c3611912edb2af005f303"
+    },
+    "litert-google-tensor": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/platform-devices/litert-google-tensor/SKILL.md",
+      "computedHash": "34afe8e10cfdb9311f122f595a203e5dcbfe47ebda3844c8796ccf2d541f0082"
+    },
+    "managed-airflow-dag-authoring": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/managed-airflow-dag-authoring/SKILL.md",
+      "computedHash": "c52f050cf96d16f89d9165e35e799884a1dbec6cc3a37a166d9682e51b3a01f1"
+    },
+    "managed-airflow-dag-troubleshooting": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/managed-airflow-dag-troubleshooting/SKILL.md",
+      "computedHash": "f985da97a7bcca9f89e8f00419cba724e8bca986039c1e8dabdba783505c790e"
+    },
+    "managed-airflow-migrations": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/managed-airflow-migrations/SKILL.md",
+      "computedHash": "51d5eee59c1bd4fe2c7054c9973ac0dae47b53f9d41b14e9be9d5116059112bf"
+    },
+    "managed-airflow-recommendations": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/managed-airflow-recommendations/SKILL.md",
+      "computedHash": "43fda6933dfbd76724a5bc61aacbb239c7ec14121b2c715bfd0b8043e8310af4"
+    },
+    "migrate-to-rust": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/developers/migrate-to-rust/SKILL.md",
+      "computedHash": "30f594e2cfc40ac289e9bb85c883603632f165ba662c0f22ffc23103577dd424"
+    },
+    "observability-and-instrumentation": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/observability-and-instrumentation/SKILL.md",
+      "computedHash": "cf43446255e412829d76cdd6a45c8a051dd83ec59cf3bb2d16fc3c2599353026"
+    },
+    "pathways-workload": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/pathways-workload/SKILL.md",
+      "computedHash": "56e036555b5067eb26d79a991f589bd2215bc23b9d4c7cce76cd02d8c1c8cf8d"
+    },
+    "performance-optimization": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/performance-optimization/SKILL.md",
+      "computedHash": "e9ed2227f03e36d09c7d6c65d5bd82e93b990bc8723f0c04010d306ca82bae5f"
+    },
+    "planning-and-task-breakdown": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/planning-and-task-breakdown/SKILL.md",
+      "computedHash": "931226fae47ab1762144495c44288c3752e7c0273ce1e229f4a9cc0f00d44e1c"
+    },
+    "react-vite-dashboard": {
+      "source": "google-labs-code/stitch-skills",
+      "sourceType": "github",
+      "skillPath": "plugins/stitch-build/skills/react-vite-dashboard/SKILL.md",
+      "computedHash": "b6f866588eb36baf119a57c529bff89bdce9d1b8d3b608f0e4f8c39e09af5195"
+    },
+    "remotion": {
+      "source": "google-labs-code/stitch-skills",
+      "sourceType": "github",
+      "skillPath": "plugins/stitch-build/skills/remotion/SKILL.md",
+      "computedHash": "86c72dff442c4f725107924f48298391e33eaf9788f0faefe360f3061b25fcec"
+    },
+    "retrieving-developer-knowledge": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/developers/retrieving-developer-knowledge/SKILL.md",
+      "computedHash": "a83b9a48e2e26e9f12a12ec265f671f2b34762f9091c5c81b1c871f094a327a1"
+    },
+    "secops-cases": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/secops-cases/SKILL.md",
+      "computedHash": "6a466c9cfb2164277be1c43aa698433ef01265209e31c79d5fca8691ed0d2ae5"
+    },
+    "secops-detection-engineering": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/secops-detection-engineering/SKILL.md",
+      "computedHash": "e24a275ca1e186bb0ea41559869ade05435d7ab57f66823b80e78261c6f75c24"
+    },
+    "secops-hunt": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/secops-hunt/SKILL.md",
+      "computedHash": "928676418dc302de6c92d8975abb70806c23d5f6a84a8f5d63d9bc0f2835de67"
+    },
+    "secops-investigate": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/secops-investigate/SKILL.md",
+      "computedHash": "57fc17ef04650f6cb7d7f9c4fb54d06ce336810da031fbb3c44db55daa738e05"
+    },
+    "secops-triage": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/secops-triage/SKILL.md",
+      "computedHash": "aace002fb51199a80780f04014080ca93e180537cefaf35a93dc5f0a6f181d87"
+    },
+    "security-and-hardening": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/security-and-hardening/SKILL.md",
+      "computedHash": "b66c024a3f634d15d7fab6a9ef958b40818a13878ccb8df50fbdfe0620c3acdb"
+    },
+    "servicehealth-incident-correlation": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/servicehealth-incident-correlation/SKILL.md",
+      "computedHash": "0c212c5e6f7cbb194c149237cdd2f520a577aac8abe3e51381c0bb0f10ee18e8"
+    },
+    "shadcn-ui": {
+      "source": "google-labs-code/stitch-skills",
+      "sourceType": "github",
+      "skillPath": "plugins/stitch-build/skills/shadcn-ui/SKILL.md",
+      "computedHash": "9dbae25eae7f107a32c9afd74e0a87dfd2c3d8a0913469380c640f1dd12c3b8d"
+    },
+    "shipping-and-launch": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/shipping-and-launch/SKILL.md",
+      "computedHash": "2fdca878d8e34b7fda17d86d623abbbd758894489c92758e4b2fcda1e079c47d"
+    },
+    "sign-in-with-google-web": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/identity/sign-in-with-google-web/SKILL.md",
+      "computedHash": "8ae9c954bfd519fbe812733271950c6c5ac440c90f99de06f54e6b87d868513f"
+    },
+    "site-md": {
+      "source": "google-labs-code/stitch-skills",
+      "sourceType": "github",
+      "skillPath": "plugins/stitch-utilities/skills/site-md/SKILL.md",
+      "computedHash": "8661ca3a2a43795296cc66091a2ed16a087521e47ca9b8aa6a2f5e10e609d586"
+    },
+    "source-driven-development": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/source-driven-development/SKILL.md",
+      "computedHash": "1397b7866630cda47bb5659d1ebb250012ca930c8217bf12b78200345f3328f6"
+    },
+    "spanner-basics": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/spanner-basics/SKILL.md",
+      "computedHash": "2a5df2e8ea52a3b863f16319aac056ad17616b2ee2f3267a742aa28ea09f9cd4"
+    },
+    "spanner-graph-query-tuning": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/spanner-graph-query-tuning/SKILL.md",
+      "computedHash": "95bd56591c92a6e5c403174771d7de26f0024bb778648947dd59e77d65ddc833"
+    },
+    "spanner-graph-schema-best-practices": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/spanner-graph-schema-best-practices/SKILL.md",
+      "computedHash": "100a8b06f3a49b941b48ed5914bdd38d5824f2bbbf66198205b1ebe87deb1e2a"
+    },
+    "spanner-relational-to-graph": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/spanner-relational-to-graph/SKILL.md",
+      "computedHash": "7fecc51f21f25f52e26f29a0372319e61156bc12ce92754eb9ebddcd027f3dc9"
+    },
+    "spec-driven-development": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/spec-driven-development/SKILL.md",
+      "computedHash": "c6d2be37d6c5ea3d16481347585a8de1bc243fff137b83f694d0a4e18b2c6940"
+    },
+    "stitch-loop": {
+      "source": "google-labs-code/stitch-skills",
+      "sourceType": "github",
+      "skillPath": "plugins/stitch-utilities/skills/stitch-loop/SKILL.md",
+      "computedHash": "cf47da05045ce0c11f1a8b21dc4ef9bbfed0122d68548a48786cb1608257d574"
+    },
+    "stitch::code-to-design": {
+      "source": "google-labs-code/stitch-skills",
+      "sourceType": "github",
+      "skillPath": "plugins/stitch-design/skills/code-to-design/SKILL.md",
+      "computedHash": "fc0343ee91bb255ad29b6a02155c1eb77dce58002273f9308bb2ea43be0ffbc3"
+    },
+    "stitch::extract-design-md": {
+      "source": "google-labs-code/stitch-skills",
+      "sourceType": "github",
+      "skillPath": "plugins/stitch-design/skills/extract-design-md/SKILL.md",
+      "computedHash": "1b59f7d9d5d85710e3508d585b0555dd0aa29317d01713b17cec6e16981854ab"
+    },
+    "stitch::extract-static-html": {
+      "source": "google-labs-code/stitch-skills",
+      "sourceType": "github",
+      "skillPath": "plugins/stitch-design/skills/extract-static-html/SKILL.md",
+      "computedHash": "309fcdc9fb1b3766bd22f23b8677620e0a1d4d51afefd5663ce1340701a5c6cd"
+    },
+    "stitch::generate-design": {
+      "source": "google-labs-code/stitch-skills",
+      "sourceType": "github",
+      "skillPath": "plugins/stitch-design/skills/generate-design/SKILL.md",
+      "computedHash": "b854eb1747fbd02220bb7323590030fa644b8de126f8f6311749905ea09d7ae9"
+    },
+    "stitch::manage-design-system": {
+      "source": "google-labs-code/stitch-skills",
+      "sourceType": "github",
+      "skillPath": "plugins/stitch-design/skills/manage-design-system/SKILL.md",
+      "computedHash": "0a2ff4062197344c76c418f0a8ee09b15fb644565825ecbe4fd7598b06fe14e7"
+    },
+    "stitch::react-components": {
+      "source": "google-labs-code/stitch-skills",
+      "sourceType": "github",
+      "skillPath": "plugins/stitch-build/skills/react-components/SKILL.md",
+      "computedHash": "0d195a2e6a75ede9f5544bb387c509c8d5080aba0773c0d537497b3188e7431e"
+    },
+    "stitch::react-native": {
+      "source": "google-labs-code/stitch-skills",
+      "sourceType": "github",
+      "skillPath": "plugins/stitch-build/skills/react-native/SKILL.md",
+      "computedHash": "45c152e1c2265c16bb15d16fc4909e8c9b9bc5e3091ea7baf63e920652a1537b"
+    },
+    "stitch::upload-to-stitch": {
+      "source": "google-labs-code/stitch-skills",
+      "sourceType": "github",
+      "skillPath": "plugins/stitch-design/skills/upload-to-stitch/SKILL.md",
+      "computedHash": "76048221638d407428c0be390ce45614f9f1b3323576b32dd4c99b6b5ff1a423"
+    },
+    "taste-design": {
+      "source": "google-labs-code/stitch-skills",
+      "sourceType": "github",
+      "skillPath": "plugins/stitch-utilities/skills/taste-design/SKILL.md",
+      "computedHash": "f03f7c63657e7d5c33ec8bde8a2f66bdf884e2f8b6eb9436bb9ce824df312a97"
+    },
+    "test-driven-development": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/test-driven-development/SKILL.md",
+      "computedHash": "35a033ee1c6b560e2b26ee3ec447b8f043a5573205e80f2e2de3a801c7e70625"
+    },
+    "using-agent-skills": {
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/using-agent-skills/SKILL.md",
+      "computedHash": "f54555e41cef7dc6e19936dd3b45d1519b57cd9ee9afd8f01e5326837a59f8d3"
+    },
+    "workload-manager-basics": {
+      "source": "google/skills",
+      "sourceType": "github",
+      "skillPath": "skills/cloud/workload-manager-basics/SKILL.md",
+      "computedHash": "3298b9025303e5961ec07f8e1fd07395fef9322300f5031334697f7b3443b11b"
+    }
+  }
+}
