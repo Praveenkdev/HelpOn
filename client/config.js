@@ -53,8 +53,15 @@ window.getValidSession = async function() {
     }
 };
 
-// Initialize the global supabase client instance immediately
-if (window.supabase && typeof window.supabase.createClient === 'function') {
+// Initialize the global supabase client instance immediately when configured
+const isSupabaseConfigured =
+    typeof window.SUPABASE_URL === 'string' &&
+    /^https?:\/\//i.test(window.SUPABASE_URL) &&
+    typeof window.SUPABASE_ANON_KEY === 'string' &&
+    window.SUPABASE_ANON_KEY.length > 0 &&
+    window.SUPABASE_ANON_KEY !== '__SUPABASE_ANON_KEY__';
+
+if (isSupabaseConfigured && window.supabase && typeof window.supabase.createClient === 'function') {
     window.supabase = window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY, {
         auth: {
             persistSession: true,
@@ -62,6 +69,8 @@ if (window.supabase && typeof window.supabase.createClient === 'function') {
         }
     });
     console.log('[HelpOn] Supabase client initialized and set to window.supabase.');
+} else if (!isSupabaseConfigured) {
+    console.warn('[HelpOn] Supabase credentials are not injected; skipping client initialization.');
 } else {
     console.warn('[HelpOn] Supabase library not loaded when config.js executed.');
 }

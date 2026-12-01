@@ -37,8 +37,14 @@ export function getSupabase() {
     const url = window.SUPABASE_URL || (window.CONFIG && window.CONFIG.SUPABASE_URL);
     const key = window.SUPABASE_ANON_KEY || (window.CONFIG && window.CONFIG.SUPABASE_ANON_KEY);
 
-    if (!url || !key) {
-        console.warn('[Auth] Missing Supabase config.');
+    if (
+        typeof url !== 'string' ||
+        !/^https?:\/\//i.test(url) ||
+        typeof key !== 'string' ||
+        key.length === 0 ||
+        key === '__SUPABASE_ANON_KEY__'
+    ) {
+        console.warn('[Auth] Missing or uninjected Supabase config.');
         return null;
     }
 

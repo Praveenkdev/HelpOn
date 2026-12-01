@@ -195,7 +195,7 @@
     <script src="config.js?v=3.0"></script>
     <script type="module">
         import { getSupabase, getCurrentUser, logout } from './js/auth.js?v=5.0';
-        import { getDistanceKm, DEFAULT_LOCATION, escapeHtml, generateSecureCode } from './js/utils.js?v=5.0';
+        import { getDistanceKm, DEFAULT_LOCATION, escapeHtml, generateSecureCode, isSafeHttpsUrl } from './js/utils.js?v=5.0';
         import { acceptEmergency, resolveEmergency } from './js/sos.js?v=5.0';
 
         const supabase = getSupabase();
@@ -444,15 +444,18 @@
                     let dispatchButtons = '';
                     if (isUnassigned) {
                         dispatchButtons = `
-                            <button class="btn btn-sm btn-primary py-1 px-3 fw-bold text-white" onclick="window.assignSOSHelper('${escapeHtml(e.id)}')">Accept SOS</button>
+                            <button type="button" class="btn btn-sm btn-primary py-1 px-3 fw-bold text-white" data-assign-sos-id="${escapeHtml(e.id)}">Accept SOS</button>
                         `;
                     } else if (isAssignedToMe) {
                         dispatchButtons = `
-                            <button class="btn btn-sm btn-success py-1 px-3 fw-bold text-white" onclick="window.resolveSOSHelper('${escapeHtml(e.id)}')">Complete</button>
+                            <button type="button" class="btn btn-sm btn-success py-1 px-3 fw-bold text-white" data-resolve-sos-id="${escapeHtml(e.id)}">Complete</button>
                         `;
                     } else {
                         dispatchButtons = `<span class="badge bg-secondary">Accepted by others</span>`;
                     }
+
+                    const safeImageUrl = isSafeHttpsUrl(e.image_url) ? e.image_url.trim() : null;
+                    const chatHref = `chat.html?user=${encodeURIComponent(String(e.user_id || ''))}&emergency=${encodeURIComponent(String(e.id || ''))}`;
 
                     return `
                         <div class="list-group-item d-flex flex-column gap-2">
@@ -464,18 +467,33 @@
                                 <h6 class="mb-1 text-dark fw-bold">${escapeHtml(e.profiles?.full_name || 'Someone')} needs help</h6>
                                 <p class="small text-muted mb-2">${escapeHtml(e.description)}</p>
                                 <small class="text-muted d-block mb-2"><i class="bi bi-geo-alt"></i> Approx. ${escapeHtml(dist)} km away (Nagpur center)</small>
-                                ${e.image_url ? `
+                                ${safeImageUrl ? `
                                 <div class="mb-2">
-                                    <img src="${escapeHtml(e.image_url)}" class="img-thumbnail" style="max-height: 80px;" alt="SOS attachment">
+                                    <img src="${escapeHtml(safeImageUrl)}" class="img-thumbnail" style="max-height: 80px;" alt="SOS attachment">
                                 </div>` : ''}
                             </div>
                             <div class="d-flex gap-2">
-                                <a href="chat.html?user=${escapeHtml(e.user_id)}&emergency=${escapeHtml(e.id)}" class="btn btn-sm btn-outline-secondary py-1 px-3 fw-bold text-decoration-none text-center"><i class="bi bi-chat-dots-fill me-1"></i>Chat Seeker</a>
+                                <a href="${escapeHtml(chatHref)}" class="btn btn-sm btn-outline-secondary py-1 px-3 fw-bold text-decoration-none text-center"><i class="bi bi-chat-dots-fill me-1"></i>Chat Seeker</a>
                                 ${dispatchButtons}
                             </div>
                         </div>
                     `;
                 }).join('');
+
+                if (!queueEl.dataset.delegated) {
+                    queueEl.dataset.delegated = 'true';
+                    queueEl.addEventListener('click', (event) => {
+                        const assignBtn = event.target.closest('[data-assign-sos-id]');
+                        if (assignBtn) {
+                            window.assignSOSHelper(assignBtn.getAttribute('data-assign-sos-id'));
+                            return;
+                        }
+                        const resolveBtn = event.target.closest('[data-resolve-sos-id]');
+                        if (resolveBtn) {
+                            window.resolveSOSHelper(resolveBtn.getAttribute('data-resolve-sos-id'));
+                        }
+                    });
+                }
 
             } catch (err) {
                 console.error('[NGO] Queue load failed:', err);
@@ -489,8 +507,12 @@
             if (!error) {
                 showToast('Incident assigned! Check map or chat with Seeker.', 'success');
                 await loadQueue();
-            } else {
-                showToast(error.message, 'danger');
+                return;
+            }
+            const warningCodes = new Set(['E_SELF_ASSIGN', 'E_ALREADY_ACCEPTED', 'E_INVALID_STATE']);
+            showToast(error.message, warningCodes.has(error.code) ? 'warning' : 'danger');
+            if (error.code === 'E_ALREADY_ACCEPTED' || error.code === 'E_INVALID_STATE') {
+                await loadQueue();
             }
         };
 

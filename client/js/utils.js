@@ -28,6 +28,24 @@ export function escapeHtml(str) {
 }
 
 /**
+ * Validates that a URL is an explicit https:// URL safe for image src attributes.
+ * Rejects javascript:, data:, http:, and malformed URLs.
+ * @param {string|null|undefined} url
+ * @returns {boolean}
+ */
+export function isSafeHttpsUrl(url) {
+    if (typeof url !== 'string') return false;
+    const trimmed = url.trim();
+    if (!trimmed) return false;
+    try {
+        const parsed = new URL(trimmed);
+        return parsed.protocol === 'https:';
+    } catch {
+        return false;
+    }
+}
+
+/**
  * Generates a cryptographically secure random alphanumeric code.
  * Uses Web Crypto API (CSPRNG) — safe for invite codes and vouchers.
  * @param {number} length - number of characters

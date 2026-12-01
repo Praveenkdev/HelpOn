@@ -483,13 +483,22 @@
                 faqs.forEach(faq => {
                     const item = document.createElement('div');
                     item.className = 'faq-item d-flex justify-content-between align-items-center flex-wrap';
-                    item.innerHTML = `
-                        <div class="w-100 d-flex justify-content-between">
-                            <span class="faq-question">${faq.question}</span>
-                            <i class="bi bi-chevron-down faq-toggle"></i>
-                        </div>
-                        <div class="faq-answer w-100">${faq.answer}</div>
-                    `;
+                    const headerRow = document.createElement('div');
+                    headerRow.className = 'w-100 d-flex justify-content-between';
+                    const questionEl = document.createElement('span');
+                    questionEl.className = 'faq-question';
+                    questionEl.textContent = faq.question || '';
+                    const toggleIcon = document.createElement('i');
+                    toggleIcon.className = 'bi bi-chevron-down faq-toggle';
+                    headerRow.appendChild(questionEl);
+                    headerRow.appendChild(toggleIcon);
+
+                    const answerEl = document.createElement('div');
+                    answerEl.className = 'faq-answer w-100';
+                    answerEl.textContent = faq.answer || '';
+
+                    item.appendChild(headerRow);
+                    item.appendChild(answerEl);
                     item.addEventListener('click', () => {
                         item.classList.toggle('active');
                     });
@@ -680,18 +689,26 @@
 
             const scrollChat = () => chatMsgs.scrollTop = chatMsgs.scrollHeight;
 
+            const appendChatBubble = (className, text, id) => {
+                const bubble = document.createElement('div');
+                bubble.className = className;
+                if (id) bubble.id = id;
+                bubble.textContent = text;
+                chatMsgs.appendChild(bubble);
+            };
+
             const sendChat = async () => {
                 const msg = chatInput.value.trim();
                 if (!msg) return;
 
-                // Add user msg
-                chatMsgs.innerHTML += `<div class="chat-bubble chat-user">${msg}</div>`;
+                // Add user msg safely using textContent
+                appendChatBubble('chat-bubble chat-user', msg);
                 chatInput.value = '';
                 scrollChat();
 
                 // Add loading typing indicator
                 const typingId = 'typing-' + Date.now();
-                chatMsgs.innerHTML += `<div class="chat-bubble chat-bot" id="${typingId}">...</div>`;
+                appendChatBubble('chat-bubble chat-bot', '...', typingId);
                 scrollChat();
 
                 try {
@@ -707,11 +724,11 @@
                         botResponse = "HelpOn only tracks your location when the app is active to preserve your privacy.";
                     }
 
-                    document.getElementById(typingId).remove();
-                    chatMsgs.innerHTML += `<div class="chat-bubble chat-bot">${botResponse}</div>`;
+                    document.getElementById(typingId)?.remove();
+                    appendChatBubble('chat-bubble chat-bot', botResponse);
                 } catch (e) {
-                    document.getElementById(typingId).remove();
-                    chatMsgs.innerHTML += `<div class="chat-bubble chat-bot text-danger">Connection error.</div>`;
+                    document.getElementById(typingId)?.remove();
+                    appendChatBubble('chat-bubble chat-bot text-danger', 'Connection error.');
                 }
                 scrollChat();
             };

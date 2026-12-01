@@ -144,11 +144,24 @@
     <script type="module">
         import { MapManager } from './js/map_manager.js?v=3.1';
         import { initTelemetry } from './js/error_telemetry.js?v=3.1';
+        import { escapeHtml, isSafeHttpsUrl } from './js/utils.js';
 
         // Initialize Telemetry
         initTelemetry();
 
         document.addEventListener('DOMContentLoaded', () => {
+            const emergencyListEl = document.getElementById('emergencyList');
+            if (emergencyListEl) {
+                emergencyListEl.addEventListener('click', (event) => {
+                    const acceptBtn = event.target.closest('[data-accept-emergency-id]');
+                    if (!acceptBtn) return;
+                    const emergencyId = acceptBtn.getAttribute('data-accept-emergency-id');
+                    if (emergencyId) {
+                        window.mapManager?.acceptEmergency(emergencyId);
+                    }
+                });
+            }
+
             const manager = new MapManager({
                 containerId: 'leafletMap',
                 onToast: (m, t) => showToast(m, t),
@@ -164,21 +177,23 @@
                         const severity = e.severity || 'medium';
                         const severityClass = severity === 'high' ? 'bg-danger text-white' : (severity === 'low' ? 'bg-info text-dark' : 'bg-warning text-dark');
                         const severityText = severity.toUpperCase();
+                        const safeImageUrl = isSafeHttpsUrl(e.image_url) ? e.image_url.trim() : null;
+                        const chatHref = `chat.html?user=${encodeURIComponent(String(e.user_id || ''))}&emergency=${encodeURIComponent(String(e.id || ''))}`;
 
                         return `
                             <div class="card border-0 shadow-sm mb-2 p-3" style="font-size: 0.9rem; border-left: 4px solid ${severity === 'high' ? '#dc3545' : (severity === 'low' ? '#0dcaf0' : '#ffc107')} !important;">
                                 <div class="d-flex justify-content-between align-items-center mb-1">
-                                    <span class="badge bg-danger rounded-pill">${e.type}</span>
-                                    <span class="badge ${severityClass} rounded-pill" style="font-size: 0.75rem;">${severityText}</span>
+                                    <span class="badge bg-danger rounded-pill">${escapeHtml(e.type)}</span>
+                                    <span class="badge ${severityClass} rounded-pill" style="font-size: 0.75rem;">${escapeHtml(severityText)}</span>
                                 </div>
-                                <p class="mb-2 text-dark fw-semibold" style="line-height:1.2; margin-top: 6px;">${e.description}</p>
-                                ${e.image_url ? `
+                                <p class="mb-2 text-dark fw-semibold" style="line-height:1.2; margin-top: 6px;">${escapeHtml(e.description)}</p>
+                                ${safeImageUrl ? `
                                 <div class="mb-2">
-                                    <img src="${e.image_url}" class="img-thumbnail" style="max-height: 45px; border-radius: 4px;" alt="SOS attachment">
+                                    <img src="${escapeHtml(safeImageUrl)}" class="img-thumbnail" style="max-height: 45px; border-radius: 4px;" alt="SOS attachment">
                                 </div>` : ''}
                                 <div class="d-flex gap-2">
-                                    <a href="chat.html?user=${e.user_id}&emergency=${e.id}" class="btn btn-sm btn-outline-primary flex-grow-1 py-1 fw-bold text-decoration-none text-center"><i class="bi bi-chat-dots-fill me-1"></i>Chat</a>
-                                    <button class="btn btn-sm btn-success flex-grow-1 py-1 fw-bold text-white" onclick="window.mapManager?.acceptEmergency('${e.id}')">Accept</button>
+                                    <a href="${escapeHtml(chatHref)}" class="btn btn-sm btn-outline-primary flex-grow-1 py-1 fw-bold text-decoration-none text-center"><i class="bi bi-chat-dots-fill me-1"></i>Chat</a>
+                                    <button type="button" class="btn btn-sm btn-success flex-grow-1 py-1 fw-bold text-white" data-accept-emergency-id="${escapeHtml(e.id)}">Accept</button>
                                 </div>
                             </div>
                         `;
@@ -262,8 +277,11 @@
             const id = 't-' + Date.now();
             const container = document.querySelector('.toast-container');
             if (!container) return;
-            container.insertAdjacentHTML('beforeend', `<div id="${id}" class="toast align-items-center text-bg-${t} border-0" role="alert"><div class="d-flex"><div class="toast-body">${m}</div></div></div>`);
+            const allowedTypes = new Set(['info', 'success', 'warning', 'danger', 'primary', 'secondary']);
+            const safeType = allowedTypes.has(t) ? t : 'info';
+            container.insertAdjacentHTML('beforeend', `<div id="${id}" class="toast align-items-center text-bg-${safeType} border-0" role="alert"><div class="d-flex"><div class="toast-body"></div></div></div>`);
             const node = document.getElementById(id);
+            node.querySelector('.toast-body').textContent = m;
             (new bootstrap.Toast(node, { delay: 4000 })).show();
             node.addEventListener('hidden.bs.toast', () => node.remove());
         }

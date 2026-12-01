@@ -15,7 +15,8 @@ import {
     loadAlertedSOS,
     saveAlertedSOS,
     loadLastAlertTimestamp,
-    escapeHtml
+    escapeHtml,
+    isSafeHttpsUrl
 } from './utils.js';
 import { acceptEmergency, resolveEmergency } from './sos.js';
 import { awardPoints } from './rewards.js';
@@ -122,6 +123,15 @@ export class MapManager {
         this.map = L.map(this.containerId, {
             zoomControl: false 
         }).setView([initialLat, initialLon], 13);
+
+        this.map.getContainer().addEventListener('click', (event) => {
+            const btn = event.target.closest('[data-accept-emergency-id]');
+            if (!btn) return;
+            const emergencyId = btn.getAttribute('data-accept-emergency-id');
+            if (emergencyId) {
+                this.acceptEmergency(emergencyId);
+            }
+        });
 
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
             attribution: '&copy; OpenStreetMap contributors'
@@ -303,6 +313,9 @@ export class MapManager {
             const severityClass = severity === 'high' ? 'bg-danger text-white' : (severity === 'low' ? 'bg-info text-dark' : 'bg-warning text-dark');
             const severityText = severity.toUpperCase();
 
+            const safeImageUrl = isSafeHttpsUrl(e.image_url) ? e.image_url.trim() : null;
+            const chatHref = `chat.html?user=${encodeURIComponent(String(e.user_id || ''))}&emergency=${encodeURIComponent(String(e.id || ''))}`;
+
             const popupContent = `
                 <div style="min-width: 180px; padding: 2px;">
                     <div class="d-flex justify-content-between align-items-center mb-1">
@@ -310,13 +323,13 @@ export class MapManager {
                         <span class="badge ${severityClass}" style="font-size: 9px; padding: 3px 6px;">${escapeHtml(severityText)}</span>
                     </div>
                     <p class="small text-muted mb-2" style="font-size: 12px; line-height: 1.3;">${escapeHtml(e.description)}</p>
-                    ${e.image_url ? `
+                    ${safeImageUrl ? `
                     <div class="text-center mb-2">
-                        <img src="${escapeHtml(e.image_url)}" class="img-thumbnail" style="max-height: 80px; max-width: 100%; border-radius: 6px;" alt="SOS attachment">
+                        <img src="${escapeHtml(safeImageUrl)}" class="img-thumbnail" style="max-height: 80px; max-width: 100%; border-radius: 6px;" alt="SOS attachment">
                     </div>` : ''}
                     <div class="d-flex flex-column gap-1">
-                        <a href="chat.html?user=${escapeHtml(e.user_id)}&emergency=${escapeHtml(e.id)}" class="btn btn-sm btn-outline-primary py-1 fw-bold text-decoration-none text-center"><i class="bi bi-chat-dots-fill me-1"></i>Chat Seeker</a>
-                        <button class="btn btn-sm btn-success py-1 fw-bold text-white" onclick="window.mapManager?.acceptEmergency('${escapeHtml(e.id)}')">Accept SOS</button>
+                        <a href="${escapeHtml(chatHref)}" class="btn btn-sm btn-outline-primary py-1 fw-bold text-decoration-none text-center"><i class="bi bi-chat-dots-fill me-1"></i>Chat Seeker</a>
+                        <button type="button" class="btn btn-sm btn-success py-1 fw-bold text-white" data-accept-emergency-id="${escapeHtml(e.id)}">Accept SOS</button>
                     </div>
                 </div>
             `;
@@ -345,8 +358,13 @@ export class MapManager {
         if (!error) {
             this.onToast('Emergency Accepted!', 'success');
             this.fetchEmergencies();
-        } else {
-            this.onToast(error.message, 'danger');
+            return;
+        }
+        const warningCodes = new Set(['E_SELF_ASSIGN', 'E_ALREADY_ACCEPTED', 'E_INVALID_STATE']);
+        const toastType = warningCodes.has(error.code) ? 'warning' : 'danger';
+        this.onToast(error.message, toastType);
+        if (error.code === 'E_ALREADY_ACCEPTED' || error.code === 'E_INVALID_STATE') {
+            this.fetchEmergencies();
         }
     }
 

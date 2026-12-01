@@ -292,7 +292,8 @@
             loadSavedLocation, 
             isLocationFresh,
             getDistanceKm,
-            escapeHtml
+            escapeHtml,
+            isSafeHttpsUrl
         } from './js/utils.js?v=5.0';
         import { initTelemetry } from './js/error_telemetry.js?v=5.0';
 
@@ -698,7 +699,8 @@
                 const severity = req.severity || 'medium';
                 const severityClass = severity === 'high' ? 'bg-danger text-white' : (severity === 'low' ? 'bg-info text-dark' : 'bg-warning text-dark');
                 const severityText = severity.toUpperCase();
-                const safeId = escapeHtml(req.id);
+                const mapHref = `map.html?emergency=${encodeURIComponent(String(req.id || ''))}`;
+                const safeImageUrl = isSafeHttpsUrl(req.image_url) ? req.image_url.trim() : null;
 
                 return `<div class="col-12">
                     <div class="card border-0 shadow-sm border-peach" style="background:#fff9f2">
@@ -708,12 +710,12 @@
                                 <span class="badge ${severityClass} rounded-pill mb-1 ms-1">${escapeHtml(severityText)}</span>
                                 <h6 class="mb-1">${escapeHtml(req.profiles?.full_name || 'Someone')} needs help</h6>
                                 <p class="small text-muted mb-0"><i class="bi bi-geo-alt"></i> ${escapeHtml(dist)} km away</p>
-                                ${req.image_url ? `
+                                ${safeImageUrl ? `
                                 <div class="mt-2">
-                                    <img src="${escapeHtml(req.image_url)}" class="img-thumbnail" style="max-height: 50px; cursor: pointer; border-radius: 8px;" onclick="window.location.href='map.html?emergency=${safeId}'" alt="Emergency attachment">
+                                    <a href="${escapeHtml(mapHref)}"><img src="${escapeHtml(safeImageUrl)}" class="img-thumbnail" style="max-height: 50px; cursor: pointer; border-radius: 8px;" alt="Emergency attachment"></a>
                                 </div>` : ''}
                             </div>
-                            <button class="btn theme-lime btn-sm px-3 fw-bold shadow-sm" onclick="window.location.href='map.html?emergency=${safeId}'">Help</button>
+                            <a href="${escapeHtml(mapHref)}" class="btn theme-lime btn-sm px-3 fw-bold shadow-sm text-decoration-none">Help</a>
                         </div>
                     </div>
                 </div>`;
@@ -733,8 +735,11 @@
             const id = 't-' + Date.now();
             const container = document.querySelector('.toast-container');
             if (!container) return;
-            container.insertAdjacentHTML('beforeend', `<div id="${id}" class="toast align-items-center text-bg-${t} border-0" role="alert"><div class="d-flex"><div class="toast-body">${escapeHtml(m)}</div></div></div>`);
+            const allowedTypes = new Set(['info', 'success', 'warning', 'danger', 'primary', 'secondary']);
+            const safeType = allowedTypes.has(t) ? t : 'info';
+            container.insertAdjacentHTML('beforeend', `<div id="${id}" class="toast align-items-center text-bg-${safeType} border-0" role="alert"><div class="d-flex"><div class="toast-body"></div></div></div>`);
             const node = document.getElementById(id);
+            node.querySelector('.toast-body').textContent = m;
             (new bootstrap.Toast(node, { delay: 3000 })).show();
             node.addEventListener('hidden.bs.toast', () => node.remove());
         }

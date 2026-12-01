@@ -60,11 +60,17 @@ export async function createEmergency(type, description, lat, lon, imageUrl = nu
             user.email?.split('@')[0] ||
             'User';
 
-        await client.from('profiles').insert([{
-            id: user.id,
-            email: user.email,
-            full_name: fullName
-        }]).onConflict('id').ignore();
+        // Ensure profile row exists in @supabase/supabase-js v2 without crashing
+        // (Source: https://supabase.com/docs/reference/javascript/upsert).
+        const { error: profileError } = await client
+            .from('profiles')
+            .upsert(
+                [{ id: user.id, email: user.email, full_name: fullName }],
+                { onConflict: 'id', ignoreDuplicates: true }
+            );
+        if (profileError) {
+            console.warn('[SOS] Profile ensure warning:', profileError.message);
+        }
 
         const { data, error } = await client
             .from('emergencies')
@@ -161,6 +167,14 @@ export async function triggerEmergencyTriage(emergencyId, description, imageUrl)
     }
 }
 
+const ACCEPT_ERROR_MESSAGES = {
+    E_SELF_ASSIGN: 'You cannot accept your own emergency request.',
+    E_ALREADY_ACCEPTED: 'This emergency has already been accepted by another responder.',
+    E_INVALID_STATE: 'This emergency is no longer active.',
+    E_NOT_FOUND: 'Emergency request could not be found.',
+    E_UNAUTHORIZED: 'Please log in again to accept this emergency.'
+};
+
 export async function acceptEmergency(id) {
     try {
         const client = getSupabase();
@@ -169,21 +183,25 @@ export async function acceptEmergency(id) {
         const user = await getCurrentUser();
         if (!user) throw new Error('Login required');
 
-        // Only accept if still 'active' — prevents race condition where two helpers
-        // could simultaneously accept the same emergency.
-        const { error } = await client
-            .from('emergencies')
-            .update({
-                status: 'accepted',
-                helper_id: user.id
-            })
-            .eq('id', id)
-            .eq('status', 'active'); // Guard against double-accept
+        // Atomic acceptance via Postgres FOR UPDATE lock
+        // (Source: https://supabase.com/docs/reference/javascript/rpc).
+        const { data, error } = await client.rpc('accept_emergency_v1', {
+            p_emergency_id: id
+        });
 
         if (error) throw error;
-        return { error: null };
+
+        if (!data || data.success !== true) {
+            const code = data?.error_code || 'E_UNKNOWN';
+            const message = ACCEPT_ERROR_MESSAGES[code] || data?.message || 'Unable to accept emergency.';
+            const rpcError = new Error(message);
+            rpcError.code = code;
+            return { data: null, error: rpcError };
+        }
+
+        return { data: data.data ?? data, error: null };
     } catch (err) {
-        return { error: err };
+        return { data: null, error: err };
     }
 }
 
