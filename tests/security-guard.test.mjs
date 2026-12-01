@@ -8,7 +8,7 @@ const CLIENT_DIR = path.resolve('client');
 function collectClientFiles() {
     const files = [];
     for (const entry of fs.readdirSync(CLIENT_DIR, { withFileTypes: true })) {
-        if (entry.isFile() && (entry.name.endsWith('.html') || entry.name === 'manifest.json' || entry.name === 'service-worker.js')) {
+        if (entry.isFile() && (entry.name.endsWith('.html') || entry.name === 'manifest.json' || entry.name === 'service-worker.js' || entry.name === 'config.js')) {
             files.push(path.join(CLIENT_DIR, entry.name));
         }
     }
@@ -63,4 +63,15 @@ test('service-worker caches dynamically for same-origin and helpon.netlify.app',
     const sw = fs.readFileSync(path.join(CLIENT_DIR, 'service-worker.js'), 'utf8');
     assert.ok(sw.includes('self.location.origin'), 'Service worker must support self.location.origin');
     assert.ok(sw.includes('helpon.netlify.app'), 'Service worker must support helpon.netlify.app');
+});
+
+test('no dead CONFIG.API_BASE_URL references exist in frontend files', () => {
+    const offenders = [];
+    for (const filePath of collectClientFiles()) {
+        const content = fs.readFileSync(filePath, 'utf8');
+        if (content.includes('API_BASE_URL')) {
+            offenders.push(path.relative(process.cwd(), filePath));
+        }
+    }
+    assert.deepEqual(offenders, [], `Found dead API_BASE_URL references in: ${offenders.join(', ')}`);
 });

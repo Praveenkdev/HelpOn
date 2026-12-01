@@ -114,8 +114,7 @@ graph TD
     ```javascript
     window.CONFIG = {
         SUPABASE_URL: 'https://<your-project-ref>.supabase.co',
-        SUPABASE_ANON_KEY: '<your-anon-key>',
-        API_BASE_URL: '/api'
+        SUPABASE_ANON_KEY: '<your-anon-key>'
     };
     ```
 2. Launch the local web server pointing directly at `client/` (matching Netlify's publish root):

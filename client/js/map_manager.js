@@ -19,7 +19,6 @@ import {
     isSafeHttpsUrl
 } from './utils.js';
 import { acceptEmergency, resolveEmergency } from './sos.js';
-import { awardPoints } from './rewards.js';
 
 export class MapManager {
     constructor(options = {}) {

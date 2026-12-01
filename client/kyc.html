@@ -197,19 +197,14 @@
 
                     if (uploadError) throw uploadError;
 
-                    // 3. Get the public URL of the uploaded image
-                    const { data: { publicUrl } } = supabase.storage
-                        .from('kyc_documents')
-                        .getPublicUrl(filePath);
-
-                    // 4. Submit KYC data to database profiles
+                    // 3. Submit KYC data storing private storage path (v1.5 will use signed URLs on private bucket)
                     const { error: dbError } = await supabase
                         .from('kyc_submissions')
                         .insert([{
                             user_id: user.id,
                             document_type: document.getElementById('docType').value,
                             document_number: document.getElementById('docNumber').value,
-                            document_image_url: publicUrl,
+                            document_image_url: filePath,
                             status: 'pending'
                         }]);
 

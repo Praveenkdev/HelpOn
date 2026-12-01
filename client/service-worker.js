@@ -147,8 +147,8 @@ self.addEventListener('push', event => {
 
     const options = {
         body: data.body,
-        icon: 'assets/images/logo.png',
-        badge: 'assets/images/logo.png',
+        icon: 'assets/images/logo-192.png',
+        badge: 'assets/images/logo-192.png',
         vibrate: [200, 100, 200],
         tag: 'helpon-emergency',
         data: data.url || '/home.html'

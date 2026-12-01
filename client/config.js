@@ -5,8 +5,17 @@
 // Never commit real values here. Use Netlify env vars instead.
 window.CONFIG = {
     SUPABASE_URL: '__SUPABASE_URL__',
-    SUPABASE_ANON_KEY: '__SUPABASE_ANON_KEY__',
-    API_BASE_URL: '/api'
+    SUPABASE_ANON_KEY: '__SUPABASE_ANON_KEY__'
+};
+
+// Feature flags — v1.5+ surfaces stay in the repository but remain hidden from
+// v1.0 primary navigation until backend workflows are finalized.
+window.FEATURES = {
+    rewards: false,
+    leaderboard: false,
+    ngoConsole: false,
+    kycVerification: false,
+    adminPortal: false
 };
 
 // Also set separate window globals for maximum reliability
