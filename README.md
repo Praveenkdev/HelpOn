@@ -89,6 +89,9 @@ graph TD
     *   `20260601000400_supabase_hardening.sql` (Anti-cheat triggers & core RLS)
     *   `20260601000500_supabase_security_patch.sql` (Admin stats RPC & indexes)
     *   `20260601000600_supabase_reward_patch.sql` (Transaction RPC)
+    *   `20260601000700_fix_rls_sos_acceptance.sql` (Emergency acceptance RLS fix)
+    *   `20260601000800_milestone_2_foundation.sql` (Audit logs & atomic `accept_emergency_v1` RPC)
+    *   `20260601000900_security_lockdown.sql` (Profile trigger lockdown, RPC grants, org RLS, private KYC bucket)
 3. Ensure **Replication (Realtime)** is enabled for the `emergencies`, `profiles`, and `messages` tables.
 
 ### 2. Configure Environment & Deploy Functions
