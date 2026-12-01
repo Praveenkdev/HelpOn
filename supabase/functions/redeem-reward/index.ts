@@ -5,13 +5,12 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
+// CORS — keep allowlist identical across all HelpOn Edge Functions
 const ALLOWED_ORIGINS = [
   "https://helpon.netlify.app",   // Production Netlify deployment
-  "https://soulkingpk.github.io", // GitHub Pages
-  "http://localhost:8000",         // Local web server
-  "http://127.0.0.1:8000",
-  "http://localhost:5500",         // Common Live Server port
-  "http://127.0.0.1:5500"
+  "https://soulkingpk.github.io", // GitHub Pages fallback
+  "http://localhost:8000",         // Local dev server (`npm start` / `npx serve client -p 8000`)
+  "http://127.0.0.1:8000"
 ];
 
 function getCorsHeaders(req: Request) {

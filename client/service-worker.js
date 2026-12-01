@@ -112,7 +112,7 @@ self.addEventListener('fetch', event => {
                     .catch(() => {
                         // Offline fallback for navigation requests
                         if (event.request.mode === 'navigate') {
-                            return caches.match('/client/index.html');
+                            return caches.match('/index.html');
                         }
                     });
             })
@@ -140,7 +140,7 @@ self.addEventListener('push', event => {
         badge: 'assets/images/logo.png',
         vibrate: [200, 100, 200],
         tag: 'helpon-emergency',
-        data: data.url || '/client/home.html'
+        data: data.url || '/home.html'
     };
 
     event.waitUntil(
@@ -151,7 +151,7 @@ self.addEventListener('push', event => {
 // Handle push notification clicks
 self.addEventListener('notificationclick', event => {
     event.notification.close();
-    const urlToOpen = event.notification.data || '/client/home.html';
+    const urlToOpen = event.notification.data || '/home.html';
 
     event.waitUntil(
         clients.matchAll({ type: 'window', includeUncontrolled: true })

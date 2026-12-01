@@ -6,6 +6,7 @@ node_modules/
 .vercel
 dist/
 build/
+_deploy/
 .next/
 .serverless/
 *.log

@@ -1,9 +1,11 @@
 {
   "name": "helpon",
   "version": "1.0.0",
+  "type": "module",
   "description": "HelpOn - Emergency assistance platform",
   "scripts": {
-    "start": "npx serve . -p 8000 --no-clipboard",
-    "dev": "npx serve . -p 8000"
+    "start": "npx serve client -p 8000 --no-clipboard",
+    "dev": "npx serve client -p 8000",
+    "test": "node --test"
   }
 }

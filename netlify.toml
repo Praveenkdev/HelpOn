@@ -5,10 +5,18 @@
   # Set SUPABASE_URL and SUPABASE_ANON_KEY in:
   #   Netlify Dashboard → Site Settings → Build & Deploy → Environment Variables
   command = """
-    sed -i \
-      -e 's|__SUPABASE_URL__|'"$SUPABASE_URL"'|g' \
-      -e 's|__SUPABASE_ANON_KEY__|'"$SUPABASE_ANON_KEY"'|g' \
-      client/config.js
+    node -e "
+      import fs from 'node:fs';
+      const file = 'client/config.js';
+      let content = fs.readFileSync(file, 'utf8');
+      content = content.replaceAll('__SUPABASE_URL__', process.env.SUPABASE_URL || '');
+      content = content.replaceAll('__SUPABASE_ANON_KEY__', process.env.SUPABASE_ANON_KEY || '');
+      fs.writeFileSync(file, content, 'utf8');
+    "
+    if grep -qE '__SUPABASE_URL__|__SUPABASE_ANON_KEY__' client/config.js; then
+      echo "ERROR: Unsubstituted Supabase placeholders in client/config.js"
+      exit 1
+    fi
   """
 
 # ============================================================
@@ -21,7 +29,7 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "geolocation=(self), camera=(self), microphone=()"
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' cdn.jsdelivr.net fonts.googleapis.com unpkg.com; style-src 'self' 'unsafe-inline' cdn.jsdelivr.net fonts.googleapis.com; font-src 'self' fonts.gstatic.com cdn.jsdelivr.net; img-src 'self' data: blob: *.supabase.co *.supabase.io openstreetmap.org *.openstreetmap.org *.tile.openstreetmap.org; connect-src 'self' *.supabase.co *.supabase.io wss://*.supabase.co overpass-api.de nominatim.openstreetmap.org api.openai.com; worker-src 'self';"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' cdn.jsdelivr.net fonts.googleapis.com unpkg.com; style-src 'self' 'unsafe-inline' cdn.jsdelivr.net fonts.googleapis.com unpkg.com; font-src 'self' fonts.gstatic.com cdn.jsdelivr.net; img-src 'self' data: blob: *.supabase.co *.supabase.io openstreetmap.org *.openstreetmap.org *.tile.openstreetmap.org; media-src 'self' assets.mixkit.co; connect-src 'self' *.supabase.co *.supabase.io wss://*.supabase.co overpass-api.de nominatim.openstreetmap.org api.emailjs.com api.openai.com; worker-src 'self';"
 
 # No-cache for config files (allows key rotation without stale SW serving old config)
 [[headers]]

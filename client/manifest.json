@@ -2,8 +2,8 @@
     "name": "HelpOn - Emergency Support Platform",
     "short_name": "HelpOn",
     "description": "Connect with nearby helpers during emergencies. Save and be saved.",
-    "start_url": "/client/home.html",
-    "scope": "/client/",
+    "start_url": "/home.html",
+    "scope": "/",
     "display": "standalone",
     "orientation": "portrait",
     "background_color": "#f8fafc",
@@ -32,7 +32,7 @@
             "name": "SOS Emergency",
             "short_name": "SOS",
             "description": "Quickly access emergency services",
-            "url": "/client/home.html#sos",
+            "url": "/home.html#sos",
             "icons": [
                 {
                     "src": "assets/images/logo.png",
@@ -44,7 +44,7 @@
             "name": "Map View",
             "short_name": "Map",
             "description": "View nearby helpers and emergencies",
-            "url": "/client/map.html",
+            "url": "/map.html",
             "icons": [
                 {
                     "src": "assets/images/logo.png",

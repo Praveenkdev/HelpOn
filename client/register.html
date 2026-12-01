@@ -196,7 +196,6 @@
 
                     try {
                         // Build callback relative to the current page directory.
-                        // Works for both /index.html and /client/index.html deployments.
                         const redirectTo = new URL('home.html', window.location.href).toString();
                         console.log('[HelpOn] Redirect URL:', redirectTo);
 

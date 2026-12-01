@@ -118,12 +118,11 @@ graph TD
         API_BASE_URL: '/api'
     };
     ```
-2. Launch a local web server inside the root directory or serve the `client/` folder:
+2. Launch the local web server pointing directly at `client/` (matching Netlify's publish root):
     ```bash
-    # e.g., using python
-    python -m http.server 8000
-    # or using node
-    npx serve client
+    npm start
+    # or directly:
+    npx serve client -p 8000
     ```
 3. Open `http://localhost:8000` in your web browser.
 
@@ -131,11 +130,15 @@ graph TD
 
 ## 🚀 CI/CD Production Deployment
 
-The project is pre-configured for automated deployment to **Netlify** via GitHub Actions.
+The project is pre-configured for automated validation, Edge Function deployment, and static hosting deployment to **Netlify** via GitHub Actions (`.github/workflows/deploy.yml`).
 
 ### Environment Secrets Needed:
-Navigate to your repository settings $\rightarrow$ **Secrets and variables** $\rightarrow$ **Actions** and add:
+Navigate to your GitHub repository settings $\rightarrow$ **Secrets and variables** $\rightarrow$ **Actions** and add all 6 secrets:
+*   `SUPABASE_ACCESS_TOKEN`: Supabase Personal Access Token (for `supabase functions deploy`).
+*   `SUPABASE_PROJECT_REF`: Target Supabase project Reference ID.
+*   `SUPABASE_URL`: Public Supabase project URL (`https://<project-ref>.supabase.co`, injected into `config.js` at deploy time).
+*   `SUPABASE_ANON_KEY`: Public Supabase anon/publishable key (injected into `config.js` at deploy time).
 *   `NETLIFY_AUTH_TOKEN`: Your Netlify Personal Access Token.
 *   `NETLIFY_SITE_ID`: Your target Netlify project Site ID.
 
-Pushing changes to the `main` branch will automatically validate, bundle, and sync your frontend client assets directly to Netlify. Security headers (HSTS, CSP, X-Frame-Options) will be set up automatically as defined in `netlify.toml`.
+Pushing changes to the `main` branch runs `npm test`, deploys the Edge Functions via `supabase/setup-cli@v1`, injects `SUPABASE_URL` and `SUPABASE_ANON_KEY` into an isolated deploy bundle (failing CI if placeholders remain), and publishes to Netlify. Security headers (CSP, X-Frame-Options, Referrer-Policy) are enforced via `netlify.toml`.

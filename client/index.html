@@ -4,12 +4,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script>
-        // Enforce trailing slash on directory access to resolve relative assets correctly
-        if (window.location.pathname.endsWith('/client')) {
-            window.location.replace(window.location.pathname + '/' + window.location.search + window.location.hash);
-        }
-    </script>
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#2563eb">
     <title>Login - HelpOn</title>
@@ -168,10 +162,14 @@
     <script type="module">
         import { signInWithGoogle, signInWithPassword, checkSession } from './js/auth.js?v=5.0';
 
-        // If returning from Google OAuth, wait for the session to be processed, then redirect to home
+        // Handle Google OAuth callback or errors directly on root index.html
+        // so window.location.origin + '/' works identically in local dev and Netlify prod.
         const hash = window.location.hash || '';
         const search = window.location.search || '';
-        if (hash.includes('access_token') || search.includes('code=')) {
+        const hasOAuthError = hash.includes('error=') || search.includes('error=') || search.includes('oauth_error=1');
+        if (hasOAuthError) {
+            console.error('[HelpOn] OAuth error in callback URL.');
+        } else if (hash.includes('access_token') || search.includes('code=')) {
             console.log('[HelpOn] OAuth callback detected on login page. Waiting for session...');
             checkSession().then(session => {
                 if (session) {
@@ -196,6 +194,11 @@
             const loginAlert   = document.getElementById('loginAlert');
             const alertMsg     = document.getElementById('alertMessage');
             const googleBtn    = document.getElementById('googleLoginBtn');
+
+            if (hasOAuthError && loginAlert && alertMsg) {
+                loginAlert.classList.remove('d-none');
+                alertMsg.textContent = 'Google sign-in could not be completed. Please try again.';
+            }
 
             function showError(msg) {
                 loginAlert.classList.remove('d-none');
@@ -268,7 +271,7 @@
                     const { signInWithGoogle: _, ...authModule } = await import('./js/auth.js?v=5.0');
                     const client = authModule.getSupabase ? authModule.getSupabase() : window.helponAuth.getSupabase();
                     const { error } = await client.auth.resetPasswordForEmail(email, {
-                        redirectTo: window.location.origin + '/client/index.html'
+                        redirectTo: window.location.origin + '/index.html'
                     });
                     if (error) throw error;
                     loginAlert.classList.remove('d-none', 'alert-danger');
