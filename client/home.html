@@ -309,7 +309,7 @@
         });
 
         async function syncRewards(user) {
-            if (!user) return;
+            if (!user || !window.FEATURES?.rewards) return;
             const { data } = await supabase.from('profiles').select('points').eq('id', user.id).single();
             if (data) {
                 const points = data.points || 0;

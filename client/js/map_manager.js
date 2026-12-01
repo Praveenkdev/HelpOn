@@ -82,6 +82,9 @@ export class MapManager {
             if (this.supabaseChannel) {
                 this.supabase.removeChannel(this.supabaseChannel);
             }
+            if (this.locationWatchId != null && navigator.geolocation) {
+                navigator.geolocation.clearWatch(this.locationWatchId);
+            }
         });
     }
 
@@ -187,7 +190,8 @@ export class MapManager {
                 .from('profiles')
                 .select('id, full_name, latitude, longitude, kyc_status, verified')
                 .not('latitude', 'is', null)
-                .gt('last_active', new Date(Date.now() - 10 * 60000).toISOString());
+                .gt('last_active', new Date(Date.now() - 10 * 60000).toISOString())
+                .limit(200);
 
             if (error) throw error;
             this.activeUserMarkers.clearLayers();
@@ -263,7 +267,9 @@ export class MapManager {
             const { data: emergencies, error } = await this.supabase
                 .from('emergencies')
                 .select('*')
-                .in('status', ['active', 'accepted']);
+                .in('status', ['active', 'accepted'])
+                .order('created_at', { ascending: false })
+                .limit(100);
             
             if (error) throw error;
             this.rawEmergencies = emergencies || [];
@@ -471,9 +477,9 @@ export class MapManager {
             Object.values(this.serviceClusters).forEach(group => group.clearLayers());
 
             (data.elements || []).forEach(element => {
-                const elementLat = element.lat || (element.center && element.center.lat);
-                const elementLon = element.lon || (element.center && element.center.lon);
-                if (!elementLat || !elementLon) return;
+                const elementLat = Number(element.lat || (element.center && element.center.lat));
+                const elementLon = Number(element.lon || (element.center && element.center.lon));
+                if (!Number.isFinite(elementLat) || !Number.isFinite(elementLon)) return;
 
                 const amenity = element.tags.amenity;
                 const name = element.tags.name || this.getServiceDefaultName(amenity);
